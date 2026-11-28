@@ -6,6 +6,8 @@ on:
   push:
     paths:
       - 'cart-tests/choose-candidate.mjs'
+      - 'cart-tests/candidate-core.mjs'
+      - 'cart-tests/test-picker.mjs'
       - 'cart-tests/auto-status.mjs'
       - '.github/workflows/auto-cart.yml'
 permissions:
@@ -19,6 +21,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - name: Testar regras de seleção sem acessar lojas
+        run: node --test cart-tests/test-picker.mjs
       - name: Escolher no máximo um cupom e produto compatíveis
         id: choose
         run: node cart-tests/choose-candidate.mjs
