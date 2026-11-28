@@ -46,3 +46,16 @@ O GitHub Actions executa `monitor/search_by_name.py` junto com o monitor de link
 Fontes: opcionalmente API de Google Shopping via Serper (`SERPER_API_KEY`, cadastrado em Secrets and variables > Actions); sem essa chave, o script tenta RSS público de buscador e metadados estruturados de lojas permitidas. O fallback é experimental e pode encontrar **zero ofertas**, mesmo para produtos existentes. Não confundir resultados antigos com preços atuais. O aplicativo mostra a data da última oferta verificada. Informações de loja, preço e anúncio exigem validação antes da compra. **Não há garantia de cobertura nacional ou de todos os preços.**
 
 O aplicativo importa os resultados de `monitor/search_results.json`. Para interromper uma busca individual adicionada por Issue, feche a Issue. Os produtos da lista inicial são mantidos em `monitor/catalog.json`.
+
+## Cupons de grandes marcas (v1.2)
+
+- `monitor/coupons.py` consulta páginas oficiais de KaBuM!, Pichau, Nike, Netshoes, Mercado Livre e outras fontes configuradas.
+- A rotina roda pelo GitHub Actions junto com os preços, seguindo o agendamento de 30 minutos, sujeito a atrasos e restrições dos sites.
+- `monitor/coupons.json` armazena códigos identificados, data em que apareceram, página de origem, possíveis restrições, prazo explícito quando encontrado e produtos potencialmente compatíveis.
+- O app mostra a aba **Cupons**, com códigos e links para a fonte oficial. Produtos da lista de busca são avaliados por loja/categoria, mas essa compatibilidade **não é garantia de elegibilidade**.
+- Os rótulos `publicado_na_fonte_oficial`, `nao_localizado_na_ultima_consulta`, `consulta_falhou` e `validade_informada_encerrada` **não significam** validação no checkout.
+- Para garantir que o cupom ainda funciona, é preciso aplicar o código ao anúncio exato no carrinho, respeitando cliente, valor mínimo, vendedor, região, estoque de cupons e exclusões. O app **não automatiza login nem checkout**.
+- Para alertas sobre códigos novos compatíveis, configure os segredos de Telegram como descrito acima. A publicação da fonte, sozinha, não prova resgate disponível.
+- Fontes que bloquearem robôs serão registradas como falha, jamais como cupom expirado.
+
+A validação real do resgate pelo carrinho dependerá de API oficial ou sessão autenticada autorizada pela loja; não foi implementada.
