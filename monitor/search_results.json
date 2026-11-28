@@ -245,14 +245,99 @@
       "query": "Controle Sony DualSense PS5 original",
       "category": "Games",
       "target": null,
-      "status": "error",
+      "status": "ok",
       "checkedAt": "2026-11-28T10:30:15+00:00",
-      "offers": [],
-      "lastSuccessAt": null,
-      "history": [],
-      "errors": [
-        "Sem anúncios de lojas reconhecidas no índice consultado"
-      ]
+      "offers": [
+        {
+          "title": "Analogico Hall Effect V3.0 Dualsense Sony Playstation 5 Ps5 Controle Anti DriftR$39,99No PIX ou 1x de R$ 39,99",
+          "price": 39.99,
+          "couponCode": null,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/1017965/analogico-hall-effect-v3-0-dualsense-sony-playstation-5-ps5-controle-anti-drift",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T10:50:10.641Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Suporte Base De Celular Compatível Controle Playstation 5 Ps5 DualsenseR$42,90No PIX ou 1x de R$ 42,90",
+          "price": 42.9,
+          "couponCode": null,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/615109/suporte-base-de-celular-compativel-controle-playstation-5-ps5-dualsense",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T10:50:10.641Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Suporte Controle De Ps5 Dualsense Com Playstation 5R$46,90No PIX ou 1x de R$ 46,90",
+          "price": 46.9,
+          "couponCode": null,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/614340/suporte-controle-de-ps5-dualsense-com-playstation-5",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T10:50:10.640Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Analogico Tmr Ds13 Max Dualsense Sony Playstation 5 Ps5 Controle Anti DriftR$49,00No PIX ou 1x de R$ 49,00",
+          "price": 49,
+          "couponCode": null,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/1017964/analogico-tmr-ds13-max-dualsense-sony-playstation-5-ps5-controle-anti-drift",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T10:50:10.641Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Suporte Decorativo Para Controle Ps5 Dualsense Máscara Oni Gamer 3d MarromR$53,25No PIX ou 2x de R$ 27,45",
+          "price": 53.25,
+          "couponCode": null,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/1084491/suporte-decorativo-para-controle-ps5-dualsense-mascara-oni-gamer-3d-marrom",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T10:50:10.642Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Avaliação 4.7 de 5.0Dock Base Carregador De Controle Dualsense Ps5 Playstation 5R$59,90No PIX ou 2x de R$ 29,95",
+          "price": 59.9,
+          "couponCode": null,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/565313/dock-base-carregador-de-controle-dualsense-ps5-playstation-5",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T10:50:10.641Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Carregador Oivo Charging Dock Station Controle Dualsense Ps5R$67,92No PIX ou 3x de R$ 26,63",
+          "price": 67.92,
+          "couponCode": null,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/264753/carregador-oivo-charging-dock-station-controle-dualsense-ps5",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T10:50:10.641Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Suporte Decorativo Para Controle Ps5 Dualsense Máscara Oni Gamer 3d CinzaR$72,65No PIX ou 2x de R$ 37,45",
+          "price": 72.65,
+          "couponCode": null,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/1084492/suporte-decorativo-para-controle-ps5-dualsense-mascara-oni-gamer-3d-cinza",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T10:50:10.642Z",
+          "directStoreUrl": true
+        }
+      ],
+      "lastSuccessAt": "2026-11-28T10:50:10.658Z",
+      "history": [
+        {
+          "at": "2026-11-28T10:50:10.658Z",
+          "price": 39.99,
+          "source": "KaBuM!"
+        }
+      ],
+      "errors": []
     },
     {
       "id": "explorer",
@@ -260,13 +345,13 @@
       "query": "Perfume Montblanc Explorer masculino 100ml",
       "category": "Perfumes",
       "target": 400,
-      "status": "error",
+      "status": "no_results",
       "checkedAt": "2026-11-28T10:30:16+00:00",
       "offers": [],
       "lastSuccessAt": null,
       "history": [],
       "errors": [
-        "Sem anúncios de lojas reconhecidas no índice consultado"
+        "Nenhum cartão de produto com preço confiável localizado nesta vitrine."
       ]
     },
     {
@@ -275,13 +360,13 @@
       "query": "Perfume Versace Eros masculino 100ml",
       "category": "Perfumes",
       "target": 400,
-      "status": "error",
+      "status": "no_results",
       "checkedAt": "2026-11-28T10:30:17+00:00",
       "offers": [],
       "lastSuccessAt": null,
       "history": [],
       "errors": [
-        "Sem anúncios de lojas reconhecidas no índice consultado"
+        "Nenhum cartão de produto com preço confiável localizado nesta vitrine."
       ]
     },
     {
@@ -405,9 +490,9 @@
       "history": []
     }
   ],
-  "freeCursor": 3,
-  "freeLastRun": "2026-11-28T10:49:09.312Z",
-  "freeAccepted": 23,
+  "freeCursor": 6,
+  "freeLastRun": "2026-11-28T10:50:18.288Z",
+  "freeAccepted": 8,
   "freeScanned": 3,
   "freeParserVersion": 2
 }
