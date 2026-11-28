@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ram-16",
+    "name": "RAM DDR5 16GB SO-DIMM 5600",
+    "query": "Memoria RAM 16GB DDR5 5600 SODIMM ADATA notebook",
+    "category": "Tecnologia",
+    "target": null
+  },
+  {
+    "id": "ssd-1",
+    "name": "SSD NVMe 1TB",
+    "query": "SSD NVMe M.2 2280 1TB PCIe Kingston Crucial",
+    "category": "Tecnologia",
+    "target": null
+  },
+  {
+    "id": "ssd-2",
+    "name": "SSD NVMe 2TB",
+    "query": "SSD NVMe M.2 2280 2TB Kingston Crucial",
+    "category": "Tecnologia",
+    "target": null
+  },
+  {
+    "id": "dualsense",
+    "name": "Controle DualSense PS5",
+    "query": "Controle Sony DualSense PS5 original",
+    "category": "Games",
+    "target": null
+  },
+  {
+    "id": "explorer",
+    "name": "Montblanc Explorer",
+    "query": "Perfume Montblanc Explorer masculino 100ml",
+    "category": "Perfumes",
+    "target": 400
+  },
+  {
+    "id": "eros",
+    "name": "Versace Eros",
+    "query": "Perfume Versace Eros masculino 100ml",
+    "category": "Perfumes",
+    "target": 400
+  },
+  {
+    "id": "asad",
+    "name": "Lattafa Asad",
+    "query": "Perfume Lattafa Asad 100ml",
+    "category": "Perfumes",
+    "target": 400
+  },
+  {
+    "id": "armaf",
+    "name": "Armaf Club de Nuit Intense Man",
+    "query": "Perfume Armaf Club de Nuit Intense Man 105ml",
+    "category": "Perfumes",
+    "target": 400
+  },
+  {
+    "id": "legend",
+    "name": "Montblanc Legend Spirit",
+    "query": "Perfume Montblanc Legend Spirit 100ml",
+    "category": "Perfumes",
+    "target": 400
+  },
+  {
+    "id": "tenis-nike",
+    "name": "Tênis Nike tamanho 43",
+    "query": "Tênis Nike masculino numero 43 original",
+    "category": "Moda",
+    "target": null
+  },
+  {
+    "id": "tenis-adidas",
+    "name": "Tênis Adidas tamanho 43",
+    "query": "Tênis Adidas masculino numero 43 original",
+    "category": "Moda",
+    "target": null
+  },
+  {
+    "id": "tenis-puma",
+    "name": "Tênis Puma tamanho 43",
+    "query": "Tênis Puma masculino numero 43 original",
+    "category": "Moda",
+    "target": null
+  },
+  {
+    "id": "polo",
+    "name": "Polos premium G/GG",
+    "query": "Polo Reserva Aramis Tommy G GG masculina",
+    "category": "Moda",
+    "target": 180
+  },
+  {
+    "id": "bermuda",
+    "name": "Bermuda de linho",
+    "query": "Bermuda linho masculina 48 50 botão zíper",
+    "category": "Moda",
+    "target": 180
+  },
+  {
+    "id": "meias",
+    "name": "Meias kit 3 pares",
+    "query": "kit 3 pares meias Nike Adidas Puma 43",
+    "category": "Moda",
+    "target": 60
+  }
+]
