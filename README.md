@@ -1,5 +1,8 @@
 # Garimpo iOS
 
+> **Arquitetura:** o app fica neste repositório público. O motor foi copiado e testado no [garimpo-engine privado](https://github.com/joaovictordeoliveirasantos02-droid/garimpo-engine). A ponte automática de resultados ainda aguarda `GARIMPO_PUBLIC_TOKEN`; até lá, os monitores públicos existentes continuam funcionando para não interromper o app. Nenhuma credencial de loja deve ser colocada aqui.
+
+
 Aplicativo web instalável (PWA) para organizar produtos, preços-alvo e consultar ofertas de lojas compatíveis.
 
 ## Publicar no iPhone
