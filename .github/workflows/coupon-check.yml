@@ -1,0 +1,29 @@
+name: Garimpo - Testes de cupons
+on:
+  push:
+    paths:
+      - 'monitor/coupons.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testar sintaxe Python
+        run: python3 -m py_compile monitor/coupons.py monitor/check_prices.py monitor/search_by_name.py
+      - name: Testar extração e compatibilidade
+        run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0,'monitor')
+          from coupons import extract_codes, potential, SOURCES
+          text='Promoção: Cupom VESTE30 garante 30% de desconto. Cupom SAUDADE10 de 10% de desconto.'
+          found=extract_codes(text)
+          assert any(x['code']=='VESTE30' for x in found),found
+          assert any(x['code']=='SAUDADE10' for x in found),found
+          assert potential({'name':'Tênis Nike 43','category':'Moda'}, {'store':'Nike','type':'nike'}, 'Cupom Nike', [])
+          assert potential({'name':'SSD 2TB','category':'Tecnologia'}, {'store':'Nike','type':'nike'}, 'Cupom Nike', []) is None
+          print('Testes locais passaram')
+          PY
