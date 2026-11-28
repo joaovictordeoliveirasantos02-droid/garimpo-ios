@@ -1,7 +1,7 @@
 
 'use strict';
 const REPO='joaovictordeoliveirasantos02-droid/garimpo-ios';
-const DATA_ROOT='https://raw.githubusercontent.com/'+REPO+'/main/monitor/';
+const DATA_ROOT='https://raw.githubusercontent.com/'+REPO+'/main/public-data/';
 const KEY='garimpo-ios-v1-products';
 const $=id=>document.getElementById(id);
 const categories=['Todos','Tecnologia','Games','Perfumes','Moda','Outros'];
