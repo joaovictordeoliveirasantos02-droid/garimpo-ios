@@ -297,12 +297,12 @@
       "category": "Perfumes",
       "target": 400,
       "status": "error",
-      "checkedAt": "2026-11-28T10:38:01+00:00",
+      "checkedAt": "2026-11-28T10:52:22.081Z",
       "offers": [],
       "lastSuccessAt": null,
       "history": [],
       "errors": [
-        "Sem anúncios de lojas reconhecidas no índice consultado"
+        "Consulta a KaBuM!: Loja respondeu HTTP 403"
       ]
     },
     {
@@ -312,12 +312,12 @@
       "category": "Perfumes",
       "target": 400,
       "status": "error",
-      "checkedAt": "2026-11-28T10:38:02+00:00",
+      "checkedAt": "2026-11-28T10:52:22.734Z",
       "offers": [],
       "lastSuccessAt": null,
       "history": [],
       "errors": [
-        "Sem anúncios de lojas reconhecidas no índice consultado"
+        "Consulta a KaBuM!: Loja respondeu HTTP 403"
       ]
     },
     {
@@ -327,12 +327,12 @@
       "category": "Perfumes",
       "target": 400,
       "status": "error",
-      "checkedAt": "2026-11-28T10:38:03+00:00",
+      "checkedAt": "2026-11-28T10:52:23.385Z",
       "offers": [],
       "lastSuccessAt": null,
       "history": [],
       "errors": [
-        "Sem anúncios de lojas reconhecidas no índice consultado"
+        "Consulta a KaBuM!: Loja respondeu HTTP 403"
       ]
     },
     {
@@ -411,9 +411,9 @@
       "history": []
     }
   ],
-  "freeCursor": 6,
-  "freeLastRun": "2026-11-28T10:50:18.288Z",
-  "freeAccepted": 8,
-  "freeScanned": 3,
+  "freeCursor": 9,
+  "freeLastRun": "2026-11-28T10:52:24.016Z",
+  "freeAccepted": 0,
+  "freeScanned": 0,
   "freeParserVersion": 2
 }
