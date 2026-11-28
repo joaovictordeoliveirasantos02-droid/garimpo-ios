@@ -1,4 +1,5 @@
 name: Garimpo - Prova real de carrinho Kabum
+# Segunda prova: entrar no carrinho depois de adicionar o produto.
 on:
   push:
     paths:
