@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Garimpo - Loja de Teste LOCAL</title><body>
+<h1>Loja simulada, NÃO é um varejista real</h1><h2>SSD Demo 1TB</h2>
+<p>Preço do produto: R$ 399,90</p>
+<button id="add">Adicionar ao carrinho</button>
+<section id="cart" hidden><h2>Carrinho</h2>
+<div>Subtotal <span id="subtotal">R$ 399,90</span></div>
+<div>Total <strong id="total">R$ 399,90</strong></div>
+<label>Cupom de desconto <input id="coupon" placeholder="Cupom de desconto"></label>
+<button id="apply">Aplicar cupom</button><p id="message" role="status"></p>
+</section>
+<script>
+document.querySelector('#add').onclick=()=>document.querySelector('#cart').hidden=false;
+document.querySelector('#apply').onclick=()=>{
+const code=document.querySelector('#coupon').value.toUpperCase();
+const ok=code==='TESTE20';
+document.querySelector('#total').textContent=ok?'R$ 319,92':'R$ 399,90';
+document.querySelector('#message').textContent=ok?'Cupom aplicado':'Cupom inválido';
+};
+</script></body></html>
