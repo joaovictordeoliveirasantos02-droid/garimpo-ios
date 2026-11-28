@@ -67,7 +67,7 @@ try{
  const input=await pick([page.getByRole('textbox',{name:/cupom|c[oó]digo promocional|c[oó]digo de desconto/i}),page.locator('input[placeholder*="upom"]'),page.locator('input[name*="coupon"]'),page.locator('#coupon')]);
  if(!input){out.status='unsupported';out.reason='Campo do cupom ausente ou restrito ao login/app.';throw Error(out.reason)}
  const sum=async()=>{
-  const els=[page.locator('#total'),page.locator('[data-testid="cart-total"]'),page.locator('[class*="total"]'),page.getByText(/total/i)];
+  const els=[page.locator('#total'),page.locator('[data-testid="cart-total"]'),page.locator('[data-testid="order-total"]'),page.locator('[data-testid="total-price"]'),page.locator('[class*="grand-total"]'),page.locator('[class*="order-total"]'),page.locator('[class*="total-price"]')];
   for(const loc of els){
    try{const count=Math.min(await loc.count(),8);for(let i=0;i<count;i++){const t=await loc.nth(i).innerText({timeout:1800});const p=parseCurrency(t);if(p!==null)return p}}catch{}
   }
@@ -92,5 +92,10 @@ finally{
  if(server)server.close();
  report();
  console.log(JSON.stringify(out,null,2));
- if(out.mode==='demo-only'&&!(out.status==='applied_in_cart'&&out.discount===79.98))process.exitCode=1;
+ if(out.mode==='demo-only'){
+ const correct=coupon.toUpperCase()==='TESTE20'
+   ?out.status==='applied_in_cart'&&out.discount===79.98
+   :out.status==='rejected'&&out.after===399.9;
+ if(!correct)process.exitCode=1;
+}
 }
