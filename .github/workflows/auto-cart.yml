@@ -1,0 +1,60 @@
+name: Garimpo - Validar cupons no carrinho
+on:
+  schedule:
+    - cron: "42 14 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - 'cart-tests/choose-candidate.mjs'
+      - 'cart-tests/auto-status.mjs'
+      - '.github/workflows/auto-cart.yml'
+permissions:
+  contents: write
+concurrency:
+  group: garimpo-cart-checks
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escolher no máximo um cupom e produto compatíveis
+        id: choose
+        run: node cart-tests/choose-candidate.mjs
+      - uses: actions/setup-node@v4
+        if: steps.choose.outputs.ready == 'true'
+        with:
+          node-version: "22"
+      - name: Instalar Playwright somente se houver candidato
+        if: steps.choose.outputs.ready == 'true'
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Testar o desconto sem finalizar compra
+        if: steps.choose.outputs.ready == 'true'
+        continue-on-error: true
+        env:
+          PRODUCT_URL: ${{ steps.choose.outputs.url }}
+          COUPON_CODE: ${{ steps.choose.outputs.code }}
+        run: node cart-tests/run.mjs
+      - name: Registrar resultado
+        if: always()
+        run: node cart-tests/auto-status.mjs
+      - name: Salvar relatório no repositório
+        if: always()
+        run: |
+          git config user.name "garimpo-bot"
+          git config user.email "garimpo-bot@users.noreply.github.com"
+          git add monitor/cart_checks.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Garimpo: registrar verificação de carrinho"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: garimpo-carrinho-evidencias
+          path: cart-tests/results/
+          retention-days: 7
