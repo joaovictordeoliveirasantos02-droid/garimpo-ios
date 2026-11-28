@@ -28,6 +28,7 @@ export function candidates(coupons,searches,history,timestamp=Date.now()){
    if(!p)continue;
    for(const offer of p.offers||[]){
     if(!offer.directStoreUrl||!validMerchantUrl(offer.url,c.store))continue;
+    if(c.productUrl && c.productUrl!==offer.url)continue;
     if(!offer.checkedAt||!Number.isFinite(Date.parse(offer.checkedAt))||timestamp-Date.parse(offer.checkedAt)>172800000||timestamp-Date.parse(offer.checkedAt)<-3600000)continue;
     if(typeof offer.price!=='number'||!Number.isFinite(offer.price)||offer.price<=0)continue;
     if(already.has(offer.url+'|'+c.code))continue;
