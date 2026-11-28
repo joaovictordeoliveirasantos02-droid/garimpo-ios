@@ -60,13 +60,16 @@ async function refreshCoupons(){
  const info=$('coupons-info'),list=$('coupons-list');
  if(!info||!list)return;
  try{
-  const r=await fetch(DATA_ROOT+'coupons.json?t='+Date.now(),{cache:'no-store'});
-  if(!r.ok)throw new Error('Dados de cupons indisponíveis');
-  const payload=await r.json(),all=Array.isArray(payload.coupons)?payload.coupons:[];
-  const sourceCount=Array.isArray(payload.sources)?payload.sources.length:0;
+  const [r,l]=await Promise.all([
+    fetch(DATA_ROOT+'coupons.json?t='+Date.now(),{cache:'no-store'}),
+    fetch(DATA_ROOT+'listing_coupons.json?t='+Date.now(),{cache:'no-store'})]);
+  if(!r.ok||!l.ok)throw new Error('Dados de cupons indisponíveis');
+  const [payload,listing]=await Promise.all([r.json(),l.json()]);
+  const all=[...(Array.isArray(listing.coupons)?listing.coupons:[]),...(Array.isArray(payload.coupons)?payload.coupons:[])];
+  const sourceCount=(Array.isArray(payload.sources)?payload.sources.length:0)+(listing.lastRun?1:0);
   const official=all.filter(x=>x.availability==='publicado_na_fonte_oficial'&&x.checkoutValidated===false);
   const possible=official.filter(x=>Array.isArray(x.matches)&&x.matches.some(m=>m.status!=='excluido_por_marca'));
-  info.textContent=(payload.lastRun?'Última checagem: '+new Date(payload.lastRun).toLocaleString('pt-BR'):'Ainda sem primeira checagem')+' • '+sourceCount+' fontes consultadas • '+official.length+' códigos publicados • '+possible.length+' com possíveis aplicações. Nenhum foi validado no checkout.';
+  info.textContent=(payload.lastRun?'Última checagem: '+new Date(payload.lastRun).toLocaleString('pt-BR'):'Ainda sem primeira checagem')+' • '+sourceCount+' fontes consultadas • '+official.length+' códigos publicados • '+possible.length+' com possíveis aplicações. Cupons de anúncios também são apenas candidatos; o teste no carrinho aparece no painel.';
   list.innerHTML=all.length?all.slice(0,75).map(c=>{
    const ok=c.availability==='publicado_na_fonte_oficial',rules=Array.isArray(c.rules)?c.rules:[];
    const matches=Array.isArray(c.matches)?c.matches.filter(m=>m.status!=='excluido_por_marca'):[];
