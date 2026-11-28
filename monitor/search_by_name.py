@@ -27,13 +27,26 @@ def tokens(s):
     s=unicodedata.normalize("NFKD",s.lower()).encode("ascii","ignore").decode()
     return [t for t in re.findall(r"[a-z]+|\d+",s) if len(t)>1 and t not in STOP]
 def match(q,title):
-    a=tokens(q);b=set(tokens(title))
+    # Match the actual product, not the entire query (which may include alternative brands).
+    def normal(v):
+        v=unicodedata.normalize("NFKD",str(v).lower()).encode("ascii","ignore").decode()
+        return re.sub(r"(\d+)\s*(tb|gb|ml)\b",r"\1\2",v)
+    qn,tn=normal(q),normal(title)
+    a=[t for t in re.findall(r"[a-z]+|\d+[a-z]*",qn) if t not in STOP and len(t)>1]
+    b=set(t for t in re.findall(r"[a-z]+|\d+[a-z]*",tn) if len(t)>1)
     if not a or not b:return False
-    critical=[t for t in a if t.isdigit() or re.fullmatch(r"ddr\d|nvme|sodimm",t)]
-    # Don't show 1 TB results for 2 TB searches, or different perfume sizes.
-    if any(t not in b for t in critical):return False
+    # Capacity/volume is critical: a 1TB SSD must never match 2TB, and 100ml
+    # perfume must not be confused with a 50ml bottle.
+    sizes=lambda t:set(re.findall(r"(?<![a-z0-9])\d+(?:[.,]\d+)?(?:tb|gb|ml)\b",t))
+    required=sizes(qn)
+    available=sizes(tn)
+    if required and not required.issubset(available):return False
+    if required and any(v not in required for v in available):return False
+    if "ssd" in a and "ssd" not in b:return False
+    if "ram" in a and "ram" not in b and "memoria" not in b:return False
+    if "nvme" in a and "nvme" not in b:return False
     common=sum(t in b for t in set(a))
-    return common/len(set(a))>=0.56 and common>=min(2,len(set(a)))
+    return common>=min(2,len(set(a))) and common/max(len(set(a)),1)>=0.48
 def safe_link(v):
     if not isinstance(v,str):return False
     try:
@@ -56,7 +69,7 @@ def search_bing(query):
         if good_url(link) and title:
             output.append({"title":title,"link":link})
     return output[:8]
-def search_serper(query):
+def search_serper(query,match_name):
     key=os.environ.get("SERPER_API_KEY")
     if not key:return None
     body=json.dumps({"q":query,"gl":"br","hl":"pt-br","num":12}).encode()
@@ -67,11 +80,12 @@ def search_serper(query):
     for v in response.get("shopping",[]):
         title=str(v.get("title") or "")
         link=v.get("link") or v.get("productLink") or ""
-        if not safe_link(link) or not match(query,title):continue
+        if not safe_link(link) or not match(match_name,title):continue
         p=parse_number(v.get("price"))
         if p is None:continue
         results.append({"title":title[:150],"price":p,"shop":str(v.get("source") or urllib.parse.urlsplit(link).hostname)[:80],
-             "url":link,"source":"Google Shopping (API Serper)","checkedAt":now()})
+             "url":link,"source":"Google Shopping (API Serper)","checkedAt":now(),
+             "directStoreUrl":urllib.parse.urlsplit(link).hostname not in ("www.google.com","google.com","shopping.google.com")})
     return results[:12]
 def title_of_page(markup):
     m=re.search(r'<meta[^>]+(?:property|name)=["\x27]og:title["\x27][^>]+content=["\x27]([^"\x27]+)',markup,re.I)
@@ -83,7 +97,7 @@ def search_product(item):
     errors=[]
     found=[]
     try:
-        direct=search_serper(query)
+        direct=search_serper(query,item['name']+((' '+re.search(r'\b\d+\s*ml\b',query,re.I).group(0)) if item.get('category')=='Perfumes' and re.search(r'\b\d+\s*ml\b',query,re.I) else ''))
         if direct is not None:
             found.extend(direct)
     except Exception as e:
@@ -93,15 +107,15 @@ def search_product(item):
             listed=search_bing(query)
             if not listed:errors.append("Sem anúncios de lojas reconhecidas no índice consultado")
             for x in listed[:5]:
-                if not match(query,x["title"]):continue
+                if not match(item["name"],x["title"]):continue
                 try:
                     body=get(x["link"])
                     page=title_of_page(body)
-                    if page and not match(query,page):continue
+                    if page and not match(item["name"],page):continue
                     p,src=price_from_html(body)
                     found.append({"title":page[:150] if page else x["title"][:150],"price":p,
                         "shop":urllib.parse.urlsplit(x["link"]).hostname,"url":x["link"],
-                        "source":"Metadados da loja: "+src,"checkedAt":now()})
+                        "source":"Metadados da loja: "+src,"checkedAt":now(),"directStoreUrl":True})
                 except Exception as e:
                     errors.append("Leitura indisponível: "+str(e)[:80])
                 time.sleep(0.5)
