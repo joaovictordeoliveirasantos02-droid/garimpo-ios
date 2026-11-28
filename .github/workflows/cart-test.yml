@@ -35,6 +35,15 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Testar sem comprar (demo se não houver URL)
         run: node cart-tests/run.mjs
+      - name: Testar cupom inválido na simulação
+        if: github.event_name == 'push'
+        env:
+          PRODUCT_URL: ""
+          COUPON_CODE: "INVALIDO"
+        run: |
+          cp cart-tests/results/cart-result.json cart-tests/results/positive-cart-result.json
+          node cart-tests/run.mjs
+          mv cart-tests/results/cart-result.json cart-tests/results/negative-cart-result.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
