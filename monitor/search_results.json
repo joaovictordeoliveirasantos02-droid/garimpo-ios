@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-11-28T10:29:23+00:00",
-  "cursor": 3,
+  "lastRun": "2026-11-28T10:30:18+00:00",
+  "cursor": 6,
   "items": [
     {
       "id": "ram-16",
@@ -53,9 +53,14 @@
       "query": "Controle Sony DualSense PS5 original",
       "category": "Games",
       "target": null,
-      "status": "pending",
+      "status": "error",
+      "checkedAt": "2026-11-28T10:30:15+00:00",
       "offers": [],
-      "history": []
+      "lastSuccessAt": null,
+      "history": [],
+      "errors": [
+        "Sem anúncios de lojas reconhecidas no índice consultado"
+      ]
     },
     {
       "id": "explorer",
@@ -63,9 +68,14 @@
       "query": "Perfume Montblanc Explorer masculino 100ml",
       "category": "Perfumes",
       "target": 400,
-      "status": "pending",
+      "status": "error",
+      "checkedAt": "2026-11-28T10:30:16+00:00",
       "offers": [],
-      "history": []
+      "lastSuccessAt": null,
+      "history": [],
+      "errors": [
+        "Sem anúncios de lojas reconhecidas no índice consultado"
+      ]
     },
     {
       "id": "eros",
@@ -73,9 +83,14 @@
       "query": "Perfume Versace Eros masculino 100ml",
       "category": "Perfumes",
       "target": 400,
-      "status": "pending",
+      "status": "error",
+      "checkedAt": "2026-11-28T10:30:17+00:00",
       "offers": [],
-      "history": []
+      "lastSuccessAt": null,
+      "history": [],
+      "errors": [
+        "Sem anúncios de lojas reconhecidas no índice consultado"
+      ]
     },
     {
       "id": "asad",
