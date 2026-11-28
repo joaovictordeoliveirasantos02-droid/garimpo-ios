@@ -72,15 +72,22 @@ def flat_html(doc):
     return re.sub(r"\s+"," ",text).strip()[:500000]
 def extract_codes(text):
     # A code needs an explicit coupon-context keyword on the official page.
+    # Prefer an uppercase coupon code (exact typography from merchant page).
+    # Never reinterpret ordinary lower-case Portuguese words as coupon codes.
     patterns=[
-       re.compile(r"\b(?:USE\s+O\s+|APLIQUE\s+O\s+|COM\s+O\s+)?CUPOM(?:\s+DE\s+DESCONTO|\s+PROMOCIONAL)?\s*[:\-–]?\s*([A-Z][A-Z0-9_-]{3,21})\b",re.I),
-       re.compile(r"\bC[ÓO]DIGO(?:\s+DO\s+CUPOM)?\s*[:\-–]?\s*([A-Z][A-Z0-9_-]{3,21})\b",re.I),
-       re.compile(r"\b([A-Z][A-Z0-9_-]{3,21})\s+(?:COPIAR|Copiar)\s+(?:e\s+conferir|cupom)\b",re.I),
+        re.compile(r"(?i:\b(?:USE|UTILIZE|APLIQUE|INSIRA)\s+(?:O\s+)?(?:C[ÓO]DIGO|CUPOM)\s*[:\-–]?\s*)([A-Z][A-Z0-9_-]{4,21})\b"),
+        re.compile(r"(?i:\bC[ÓO]DIGO\s+(?:DO\s+)?CUPOM\s*[:\-–]\s*)([A-Z][A-Z0-9_-]{4,21})\b"),
+        re.compile(r"(?i:\bCUPOM\s*[:\-–]\s*)([A-Z][A-Z0-9_-]{4,21})\b"),
+        re.compile(r"(?i:\bCUPOM\s+)([A-Z][A-Z0-9_-]*\d[A-Z0-9_-]*)\b"),
+        re.compile(r"\b([A-Z][A-Z0-9_-]{4,21})\s+(?i:COPIAR\s+(?:C[ÓO]DIGO|CUPOM))\b"),
     ]
     found={}
     for pattern in patterns:
         for match in pattern.finditer(text):
-            code=match.group(1).strip("-_").upper()
+            raw_code=match.group(1).strip("-_")
+            if raw_code != raw_code.upper() or not re.search(r"[A-Z]",raw_code):
+                continue
+            code=raw_code
             if code in EXCLUDE or len(code)<5 or not re.fullmatch(r"[A-Z0-9_-]{5,22}",code):
                 continue
             # Restrict to explicit coupon label and immediate context only.
@@ -150,7 +157,7 @@ def scan():
     except (OSError,ValueError):search_data={}
     try:old=json.loads(COUPONS.read_text(encoding="utf-8"))
     except (OSError,ValueError):old={"coupons":[]}
-    previous={c["store"]+"|"+c["code"]:c for c in old.get("coupons",[])}
+    previous={c["store"]+"|"+c["code"]:c for c in old.get("coupons",[]) if c.get("parserVersion")==2}
     current={}
     states=[]
     for source in SOURCES:
@@ -164,7 +171,7 @@ def scan():
                 key=source["store"]+"|"+candidate["code"]
                 former=previous.get(key,{})
                 detected={"store":source["store"],"sourceUrl":source["url"],
-                    **candidate,"firstSeen":former.get("firstSeen") or now(),
+                    **candidate,"parserVersion":2,"firstSeen":former.get("firstSeen") or now(),
                     "lastSeen":now(),"availability":"publicado_na_fonte_oficial",
                     "checkoutValidated":False}
                 if candidate.get("expiresAt") and candidate["expiresAt"]<dt.date.today().isoformat():
