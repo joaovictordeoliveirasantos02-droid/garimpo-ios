@@ -54,5 +54,36 @@ async function refreshCloud(){
  }catch(e){$('cloud-info').textContent='Ainda sem dados do monitoramento na nuvem. Verifique o GitHub Actions.';render();}
 }
 $('refresh-cloud').onclick=refreshCloud;
-render();refreshCloud();
+
+async function refreshCoupons(){
+ const info=$('coupons-info'),list=$('coupons-list');
+ if(!info||!list)return;
+ try{
+  const r=await fetch('./monitor/coupons.json?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('Dados de cupons indisponíveis');
+  const payload=await r.json(),all=Array.isArray(payload.coupons)?payload.coupons:[];
+  const sourceCount=Array.isArray(payload.sources)?payload.sources.length:0;
+  const official=all.filter(x=>x.availability==='publicado_na_fonte_oficial'&&x.checkoutValidated===false);
+  const possible=official.filter(x=>Array.isArray(x.matches)&&x.matches.some(m=>m.status!=='excluido_por_marca'));
+  info.textContent=(payload.lastRun?'Última checagem: '+new Date(payload.lastRun).toLocaleString('pt-BR'):'Ainda sem primeira checagem')+' • '+sourceCount+' fontes consultadas • '+official.length+' códigos publicados • '+possible.length+' com possíveis aplicações. Nenhum foi validado no checkout.';
+  list.innerHTML=all.length?all.slice(0,75).map(c=>{
+   const ok=c.availability==='publicado_na_fonte_oficial',rules=Array.isArray(c.rules)?c.rules:[];
+   const matches=Array.isArray(c.matches)?c.matches.filter(m=>m.status!=='excluido_por_marca'):[];
+   const matchHtml=matches.slice(0,5).map(m=>{
+    const note=m.status==='pode_ser_compativel_com_restricoes'?'Elegibilidade restrita':'Compatibilidade não confirmada';
+    return '<div class="history-row"><div><b>'+esc(m.product)+'</b><small>'+esc(note)+'</small>'+(m.offer?'<small>Oferta publicada: '+brl(m.offer.listedPrice)+'</small>':'')+'</div></div>';
+   }).join('');
+   return '<article class="product-card"><div class="cat">'+esc(c.store)+' • '+(ok?'🟡 Encontrado na fonte':'⚪ Não confirmado atualmente')+'</div><h3>'+esc(c.code)+'</h3><div class="status">'+(c.discount?esc(c.discount.kind==='percent'?c.discount.value+'% informado':'R$ '+c.discount.value+' informado')+'<br>':'')+'<small>Não testado no carrinho</small></div><p class="fineprint">'+esc(rules.length?'Regras identificadas: '+rules.join(', '):'Regras completas ainda não identificadas')+'</p><p class="fineprint">Visto: '+esc(c.lastSeen||'sem data')+(c.expiresAt?' • validade informada: '+esc(c.expiresAt):'')+'</p><div class="status">Possíveis produtos da sua lista: '+matches.length+'</div>'+matchHtml+'<div class="actions"><a target="_blank" rel="noopener" href="'+esc(c.sourceUrl)+'">Fonte oficial ↗</a><button data-copy="'+esc(c.code)+'">Copiar código</button></div></article>';
+  }).join(''):'<div class="empty">Nenhum código identificável nas fontes consultadas até agora. Isso não prova que não existam cupons disponíveis.</div>';
+ }catch(e){info.textContent='Não foi possível consultar o arquivo de cupons. A rotina ainda pode não ter executado ou a publicação pode estar indisponível.';list.innerHTML='';}
+}
+$('refresh-coupons')?.addEventListener('click',refreshCoupons);
+$('coupons-list')?.addEventListener('click',e=>{
+ const el=e.target.closest('[data-copy]');if(!el)return;
+ const code=el.dataset.copy;
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(code).then(()=>toast('Código copiado (ainda não validado no carrinho).')).catch(()=>toast('Não foi possível copiar.'));
+ else toast('Copie manualmente: '+code);
+});
+
+render();refreshCloud();refreshCoupons();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline indisponível:',e));
