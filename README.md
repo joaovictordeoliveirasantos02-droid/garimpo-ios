@@ -1,0 +1,40 @@
+# Garimpo iOS
+
+Aplicativo web instalável (PWA) para organizar produtos, preços-alvo e consultar ofertas de lojas compatíveis.
+
+## Publicar no iPhone
+
+1. Abra **Settings > Pages** no repositório GitHub.
+2. Em **Build and deployment > Source**, selecione **GitHub Actions**.
+3. Abra **Actions > Garimpo - Publicar iOS** e clique em **Run workflow** (ou faça um novo commit).
+4. Quando o fluxo concluir com sucesso, acesse: https://joaovictordeoliveirasantos02-droid.github.io/garimpo-ios/
+5. No Safari do iPhone, Compartilhar > Adicionar à Tela de Início.
+
+## Monitorar preços automaticamente
+
+1. No aplicativo, cadastre um produto com **preço-alvo** e **link HTTPS** da loja.
+2. Toque em **☁ Monitorar**; o app abre uma nova Issue pré-preenchida no GitHub. Confirme **Submit new issue** na sua conta.
+3. A rotina em **Actions > Garimpo - Monitor automático** tenta consultar as lojas autorizadas **a cada 30 minutos** (os horários podem atrasar). Para a primeira execução, clique em **Run workflow**.
+4. O app lê os preços de **monitor/latest.json**. Quando uma loja bloquear o acesso, o painel mostra erro, e o preço anterior não é tratado como verificação atual.
+5. Para parar de acompanhar um produto, feche a Issue correspondente. Apagar o produto localmente não para o monitoramento em nuvem.
+
+**Limitações:** não há garantia de consulta em todas as lojas, sobretudo sites com login, CAPTCHA, JavaScript dinâmico e proteção antibot. Os preços detectados não são garantia de estoque, frete nem cupom. Os dados de acompanhamento (produto, meta e link) são públicos nas Issues deste repositório. O monitor é um script Python que roda nos servidores do GitHub, sem instalação no celular ou computador. A rotina agendada pode ser desativada automaticamente após 60 dias sem atividade no repositório público.
+
+## Alertas Telegram opcionais
+
+Para ativar, crie um bot via BotFather e um chat, depois cadastre **Settings > Secrets and variables > Actions > New repository secret**:
+
+- `TELEGRAM_BOT_TOKEN` (token do bot)
+- `TELEGRAM_CHAT_ID` (destinatário)
+
+Nunca coloque esses valores no código, nas Issues ou na conversa. A rotina dispara mensagem quando um preço detectado cruza a meta, ou cai mais enquanto já está abaixo dela. Se os segredos não existirem, o monitoramento ainda atualiza o painel quando obtiver preços.
+
+## Arquitetura
+
+- `index.html`, `styles.css`, `app.js`, `sw.js`: aplicativo PWA.
+- `monitor/check_prices.py`: rotina de consulta baseada em metadados e dados estruturados de páginas públicas.
+- `monitor/latest.json`: estado das últimas consultas.
+- `.github/workflows/monitor.yml`: agendamento.
+- `.github/workflows/pages.yml`: publicação do aplicativo.
+
+**Privacidade:** a lista pessoal no dispositivo fica no armazenamento do navegador. O monitoramento por Issues é público e não sincroniza automaticamente a lista local entre dispositivos.
