@@ -1,17 +1,90 @@
 {
   "lastRun": "2026-11-28T11:04:34+00:00",
-  "freeLastRun": "2026-11-28T11:15:06.494Z",
-  "freeAccepted": 16,
+  "freeLastRun": "2026-11-28T11:29:21.371Z",
+  "freeAccepted": 24,
   "items": [
     {
       "id": "ram-16",
       "name": "RAM DDR5 16GB SO-DIMM 5600",
       "category": "Tecnologia",
       "target": null,
-      "status": "no_results",
+      "status": "ok",
       "checkedAt": "2026-11-28T10:29:21+00:00",
-      "lastSuccessAt": "2026-11-28T10:49:01.579Z",
-      "offers": [],
+      "lastSuccessAt": "2026-11-28T11:29:15.666Z",
+      "offers": [
+        {
+          "title": "Memória Ram Samsung Ddr5 16gb 5600mhz Sodimm NotebookR$1.999,00No PIX ou 10x de R$ 199,90",
+          "price": 1999.0,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/1081553/memoria-ram-samsung-ddr5-16gb-5600mhz-sodimm-notebook",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T11:29:15.582Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Memória Ram Sk Hynix 16gb Ddr5 5600mhz Sodimm NotebookR$1.999,00No PIX ou 10x de R$ 199,90",
+          "price": 1999.0,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/1087220/memoria-ram-sk-hynix-16gb-ddr5-5600mhz-sodimm-notebook",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T11:29:15.582Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Memória Kingston 16gb Ddr5 5600mhz Sodimm Kvr56s46bs8-16i -R$2.269,00No PIX ou 10x de R$ 226,90",
+          "price": 2269.0,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/713591/memoria-notebook-16gb-ddr5-5600-cl46-1-1v-kvr56s46bs8-16-kingston",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T11:29:15.582Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Memoria PCyes Sodimm 16gb Ddr5 5600mhz Pm165600d5soR$2.280,95No PIX ou 10x de R$ 240,10",
+          "price": 2280.95,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/710957/memoria-pcyes-sodimm-16gb-ddr5-5600mhz-pm165600d5so",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T11:29:15.583Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Memória Kingston Futy Impact, 16gb, Ddr5, 5600mhz, 1.1v, Cl 40, Notebook - Black - Kf556s40ib-16R$2.299,90No PIX ou 10x de R$ 229,98",
+          "price": 2299.9,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/679465/memoria-kingston-futy-impact-16gb-ddr5-5600mhz-1-1v-cl-40-notebook-black-kf556s40ib-16",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T11:29:15.583Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "MEMÓRIA NOTEBOOK 16GB DDR5 5600MHZ KINGSTON KVR56S46BS8-16R$2.517,40No PIX ou 10x de R$ 264,98",
+          "price": 2517.4,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/724819/memoria-para-notebook-16gb-kingston-kvr56s46bs8-16-5600mhz",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T11:29:15.582Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Memória Crucial, 16GB, 5600Mhz, DDR5, para Notebook - Ct16g56c46s5R$2.599,90No PIX ou 10x de R$ 259,98",
+          "price": 2599.9,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/467705/memoria-crucial-16gb-5600mhz-ddr5-para-notebook-ct16g56c46s5",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T11:29:15.581Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Avaliação 4.9 de 5.0Memória Para Notebook Adata XPG, 16GB, 5600MHz, DDR5, CL46 - AD5S560016G-SR$2.599,99No PIX ou 10x de R$ 305,88",
+          "price": 2599.99,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/528846/memoria-para-notebook-adata-xpg-16gb-5600mhz-ddr5-cl46-ad5s560016g-s",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T11:29:15.579Z",
+          "directStoreUrl": true
+        }
+      ],
       "history": [
         {
           "at": "2026-11-28T10:47:31.764Z",
@@ -20,6 +93,10 @@
         {
           "at": "2026-11-28T10:49:01.579Z",
           "price": 2399.99
+        },
+        {
+          "at": "2026-11-28T11:29:15.666Z",
+          "price": 1999.0
         }
       ]
     },
@@ -30,7 +107,7 @@
       "target": null,
       "status": "ok",
       "checkedAt": "2026-11-28T10:29:22+00:00",
-      "lastSuccessAt": "2026-11-28T11:14:58.592Z",
+      "lastSuccessAt": "2026-11-28T11:29:20.718Z",
       "offers": [
         {
           "title": "SSD Kingston 1TB Nv3 M.2 Nvme PCie 4, Leitura 6000mb/s, Gravação 4000mb/s, Ultra Rápido - Snv3s/1000gR$750,00No PIX ou 10x de R$ 75,00",
@@ -38,7 +115,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/908346/ssd-kingston-1tb-nv3-m-2-nvme-pcie-4-leitura-6000mb-s-gravacao-4000mb-s-ultra-rapido-snv3s-1000g",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T11:14:58.542Z",
+          "checkedAt": "2026-11-28T11:29:20.687Z",
           "directStoreUrl": true
         },
         {
@@ -47,7 +124,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/621162/ssd-kingston-nv3-1-tb-m-2-2280-pcie-4-0-x4-nvme-leitura-6000-mb-s-gravacao-4000-mb-s-azul-snv3s-1000g",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T11:14:58.535Z",
+          "checkedAt": "2026-11-28T11:29:20.683Z",
           "directStoreUrl": true
         },
         {
@@ -56,7 +133,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/322994/ssd-wd-green-sn350-1tb-m-2-2280-nvme-3200mb-s-2-500mb-s-wds100t3g0c-00azl0",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T11:14:58.541Z",
+          "checkedAt": "2026-11-28T11:29:20.684Z",
           "directStoreUrl": true
         },
         {
@@ -65,16 +142,16 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/633107/ssd-kingston-1tb-padrao-nv3-m-2-2280-nvme-4-0-gen-4x4-leitura-6000-e-gravacao-4000mbps-ultra-rapido-snv3s-1000g",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T11:14:58.536Z",
+          "checkedAt": "2026-11-28T11:29:20.684Z",
           "directStoreUrl": true
         },
         {
-          "title": "Hd Netcore SSD Nvme M.2 1TB PCie 2280 Netnv1000me4R$1.199,35No PIX ou 10x de R$ 141,10Produto Patrocinado",
+          "title": "Hd Netcore SSD Nvme M.2 1TB PCie 2280 Netnv1000me4R$1.199,35No PIX ou 10x de R$ 141,10",
           "price": 1199.35,
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/598230/hd-netcore-ssd-nvme-m-2-1tb-pcie-2280-netnv1000me4",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T11:14:58.535Z",
+          "checkedAt": "2026-11-28T11:29:20.684Z",
           "directStoreUrl": true
         },
         {
@@ -83,7 +160,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/626786/ssd-pcie-husky-thunderboost-1tb-m-2-nvme-leitura-2400mb-s-gravacao-1700mb-s-preto-hssd0021000",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T11:14:58.541Z",
+          "checkedAt": "2026-11-28T11:29:20.684Z",
           "directStoreUrl": true
         },
         {
@@ -92,7 +169,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/580121/ssd-interno-nvme-3-0-1tb-r-w-2300-1750-rm-ssd-1tb-m2",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T11:14:58.541Z",
+          "checkedAt": "2026-11-28T11:29:20.684Z",
           "directStoreUrl": true
         },
         {
@@ -101,7 +178,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/703112/ssd-adata-legend-860-1tb-m-2-2280-pcie-4-0-x4-nvme-leitura-6000-mb-s-gravacao-4000-mb-s-preto-sleg-860-1000gcs",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T11:14:58.536Z",
+          "checkedAt": "2026-11-28T11:29:20.684Z",
           "directStoreUrl": true
         }
       ],
@@ -120,6 +197,10 @@
         },
         {
           "at": "2026-11-28T11:14:58.592Z",
+          "price": 750.0
+        },
+        {
+          "at": "2026-11-28T11:29:20.718Z",
           "price": 750.0
         }
       ]
@@ -232,78 +313,78 @@
       "target": null,
       "status": "ok",
       "checkedAt": "2026-11-28T10:30:15+00:00",
-      "lastSuccessAt": "2026-11-28T10:54:41.682Z",
+      "lastSuccessAt": "2026-11-28T11:29:11.064Z",
       "offers": [
+        {
+          "title": "Frete grátis*Bateria Recarregável Compatível Controle Ps5 Playstation 5 DualsenseR$180,49No PIX ou 7x de R$ 27,14",
+          "price": 180.49,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/734605/bateria-recarregavel-compativel-controle-ps5-playstation-5-dualsense",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T11:29:11.037Z",
+          "directStoreUrl": true
+        },
         {
           "title": "Controle Dualsense Playstation 5, Starlight Blue - Ps5R$359,10No PIX ou 10x de R$ 39,90",
           "price": 359.1,
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/1008212/controle-dualsense-playstation-5-starlight-blue-ps5",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T10:54:41.657Z",
+          "checkedAt": "2026-11-28T11:29:11.037Z",
           "directStoreUrl": true
         },
         {
-          "title": "Avaliação 4.9 de 5.0Controle Sem Fio Sony DualSense, PlayStation 5, Bluetooth, Midnight Black - CFI-ZCT2WR$ 399,00R$371,07Desconto: -7%No PIX ou 10x de R$ 39,90",
-          "price": 371.07,
-          "shop": "KaBuM!",
-          "url": "https://www.kabum.com.br/produto/1032835/controle-sem-fio-sony-dualsense-playstation-5-bluetooth-midnight-black-cfi-zct2w",
-          "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T10:54:41.656Z",
-          "directStoreUrl": true
-        },
-        {
-          "title": "Selo: BOM PRA KABUMControle Sem Fio Sony DualSense, PlayStation 5, Bluetooth, Branco - 3005767R$ 399,00R$371,07Desconto: -7%No PIX ou 10x de R$ 39,90Restam 37 Unid.",
+          "title": "Selo: BOM PRA KABUMControle Sem Fio Sony DualSense, PlayStation 5, Bluetooth, Branco - 3005767R$ 499,00R$371,07Desconto: -20%No PIX ou 10x de R$ 39,90Restam 36 Unid.",
           "price": 371.07,
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/1032834/controle-sem-fio-sony-dualsense-playstation-5-bluetooth-branco-3005767",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T10:54:41.656Z",
+          "checkedAt": "2026-11-28T11:29:11.036Z",
           "directStoreUrl": true
         },
         {
-          "title": "Avaliação 5.0 de 5.0Controle Sem Fio Sony DualSense, PlayStation 5, Bluetooth, Starlight Blue - CFI-ZCT2WR$371,07No PIX ou 10x de R$ 37,10Restam 49 Unid.",
+          "title": "Avaliação 4.9 de 5.0Controle Sem Fio Sony DualSense, PlayStation 5, Bluetooth, Midnight Black - CFI-ZCT2WR$ 499,00R$371,07Desconto: -20%No PIX ou 10x de R$ 39,90",
+          "price": 371.07,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/1032835/controle-sem-fio-sony-dualsense-playstation-5-bluetooth-midnight-black-cfi-zct2w",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-11-28T11:29:11.036Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Avaliação 5.0 de 5.0Controle Sem Fio Sony DualSense, PlayStation 5, Bluetooth, Starlight Blue - CFI-ZCT2WR$ 464,07R$371,07Desconto: -20%No PIX ou 10x de R$ 37,10Restam",
           "price": 371.07,
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/1032838/controle-sem-fio-sony-dualsense-playstation-5-bluetooth-starlight-blue-cfi-zct2w",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T10:54:41.656Z",
+          "checkedAt": "2026-11-28T11:29:11.036Z",
           "directStoreUrl": true
         },
         {
-          "title": "Avaliação 5.0 de 5.0Controle Sony DualSense PS5, Sem Fio, Chroma IndigoR$ 449,00R$417,57Desconto: -7%No PIX ou 10x de R$ 44,90",
-          "price": 417.57,
+          "title": "Avaliação 5.0 de 5.0Controle Sem Fio Sony DualSense, PlayStation 5, Bluetooth, Galactic Purple - CFI-ZCT1WR$464,07No PIX ou 10x de R$ 49,90",
+          "price": 464.07,
           "shop": "KaBuM!",
-          "url": "https://www.kabum.com.br/produto/945665/controle-sony-dualsense-ps5-sem-fio-chroma-indigo",
+          "url": "https://www.kabum.com.br/produto/1032839/controle-sem-fio-sony-dualsense-playstation-5-bluetooth-galactic-purple-cfi-zct1w",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T10:54:41.656Z",
+          "checkedAt": "2026-11-28T11:29:11.037Z",
           "directStoreUrl": true
         },
         {
-          "title": "Selo: BOM PRA KABUMControle Sony DualSense PS5, Sem Fio, Chroma Teal - 1000044151R$ 439,55R$417,57Desconto: -5%No PIX ou 10x de R$ 43,95",
-          "price": 417.57,
+          "title": "Controle Sony Dualsense Playstation 5, Sem Fio, Galactic Purple - Ps5R$529,90No PIX ou 10x de R$ 52,98",
+          "price": 529.9,
           "shop": "KaBuM!",
-          "url": "https://www.kabum.com.br/produto/713091/controle-sony-dualsense-ps5-sem-fio-chroma-teal-1000044151",
+          "url": "https://www.kabum.com.br/produto/1008207/controle-sony-dualsense-playstation-5-sem-fio-galactic-purple-ps5",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T10:54:41.656Z",
+          "checkedAt": "2026-11-28T11:29:11.037Z",
           "directStoreUrl": true
         },
         {
-          "title": "Avaliação 5.0 de 5.0Controle Sem Fio Sony DualSense Hyperpop, PS5, Techno Red, Vermelho - 1000048518R$417,57No PIX ou 10x de R$ 41,75",
-          "price": 417.57,
+          "title": "Avaliação 5.0 de 5.0Controle Sony Dualsense Playstation 5, Sem Fio, Branco - Ps5R$549,90No PIX ou 10x de R$ 54,98",
+          "price": 549.9,
           "shop": "KaBuM!",
-          "url": "https://www.kabum.com.br/produto/1004711/controle-sem-fio-sony-dualsense-hyperpop-ps5-techno-red-vermelho-1000048518",
+          "url": "https://www.kabum.com.br/produto/1008210/controle-sony-dualsense-playstation-5-sem-fio-branco-ps5",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T10:54:41.657Z",
-          "directStoreUrl": true
-        },
-        {
-          "title": "Avaliação 5.0 de 5.0Controle Sem Fio Sony DualSense Hyperpop, PS5, Rhythm Blue, Azul - 1000048538R$ 449,00R$417,57Desconto: -7%No PIX ou 10x de R$ 44,90",
-          "price": 417.57,
-          "shop": "KaBuM!",
-          "url": "https://www.kabum.com.br/produto/1004688/controle-sem-fio-sony-dualsense-hyperpop-ps5-rhythm-blue-azul-1000048538",
-          "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-11-28T10:54:41.657Z",
+          "checkedAt": "2026-11-28T11:29:11.037Z",
           "directStoreUrl": true
         }
       ],
@@ -315,6 +396,10 @@
         {
           "at": "2026-11-28T10:54:41.682Z",
           "price": 359.1
+        },
+        {
+          "at": "2026-11-28T11:29:11.064Z",
+          "price": 180.49
         }
       ]
     },
