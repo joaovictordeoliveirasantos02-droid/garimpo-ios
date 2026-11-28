@@ -8,8 +8,11 @@ const write=(p,v)=>writeFileSync(new URL(p,base),JSON.stringify(v,null,2)+'\n','
 const catalog=load('monitor/catalog.json'),state=load('monitor/search_results.json');
 const listingCoupons=load('monitor/listing_coupons.json');
 const LIMIT=3;
-const cursor=Number.isInteger(state.freeCursor)?state.freeCursor%catalog.length:0;
-const selection=Array.from({length:Math.min(LIMIT,catalog.length)},(_,i)=>catalog[(cursor+i)%catalog.length]);
+const extra=(state.items||[]).filter(p=>p?.id&&!catalog.some(c=>c.id===p.id));
+const allWatches=[...catalog,...extra];
+const supported=allWatches.filter(p=>['Tecnologia','Games'].includes(p.category));
+const cursor=Number.isInteger(state.freeCursor)&&supported.length?state.freeCursor%supported.length:0;
+const selection=Array.from({length:Math.min(LIMIT,supported.length)},(_,i)=>supported[(cursor+i)%supported.length]);
 const slug=t=>t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 export function digits(text){
  return [...String(text).toLowerCase().replace(/(\d+)\s+(tb|gb|mhz)\b/g,'$1$2').matchAll(/\b(\d+(?:tb|gb|mhz))\b/g)].map(x=>x[1]);
@@ -142,8 +145,8 @@ try{
  }
  await context.close();
 }finally{await browser?.close().catch(()=>{})}
-state.items=catalog.map(x=>perId.get(x.id)||{...x,status:'pending',offers:[],history:[]});
-state.freeCursor=(cursor+selection.length)%catalog.length;
+state.items=allWatches.map(x=>perId.get(x.id)||{...x,status:'pending',offers:[],history:[]});
+state.freeCursor=supported.length?(cursor+selection.length)%supported.length:0;
 state.freeLastRun=new Date().toISOString();
 state.freeAccepted=accepted;
 state.freeScanned=scanned;
