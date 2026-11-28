@@ -30,5 +30,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - name: Aguardar artefato ficar disponível no GitHub
+        run: sleep 18
       - id: deployment
         uses: actions/deploy-pages@v4
