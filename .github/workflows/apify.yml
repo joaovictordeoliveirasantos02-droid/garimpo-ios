@@ -1,0 +1,43 @@
+name: Garimpo - Apify (busca diária)
+on:
+  schedule:
+    - cron: "12 12 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - 'monitor/apify_search.py'
+      - 'monitor/test_apify.py'
+      - '.github/workflows/apify.yml'
+permissions:
+  contents: write
+  issues: read
+concurrency:
+  group: garimpo-data
+  cancel-in-progress: false
+jobs:
+  apify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Testar validação de anúncios sem consumir API
+        run: python3 -m unittest discover -s monitor -p test_apify.py -v
+      - name: Consultar Apify se o token estiver autorizado
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 monitor/apify_search.py
+      - name: Salvar resultados
+        run: |
+          git config user.name "garimpo-bot"
+          git config user.email "garimpo-bot@users.noreply.github.com"
+          git add monitor/apify_status.json monitor/search_results.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Garimpo: atualizar Apify"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
