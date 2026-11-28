@@ -22,6 +22,10 @@ export function relevant(name,title){
  if(category.startsWith('ram-')&&!/(?:^|-)(?:ram|memoria)(?:-|$)/.test(headline))return false;
  if(category.startsWith('ssd-')&&!/(?:^|-)ssd(?:-|$)/.test(headline))return false;
  if(category.includes('nvme')&&!headline.includes('nvme'))return false;
+ if(category.includes('dualsense')){
+   if(!headline.includes('dualsense')||!/(?:^|-)controle(?:-|$)/.test(headline))return false;
+   if(/(?:^|-)(?:suporte|capa|case|analogico|analogo|peca|acessorio|botao|borracha|silicone|pelicula|dock|base|carregador|charging|grip|adesivo|skin|reparo)(?:-|$)/.test(headline))return false;
+ }
  if(category.includes('5600')&&!headline.includes('5600'))return false;
  if(category.includes('so-dimm')&&!/(?:so[- ]?dimm|sodimm|notebook)/i.test(title))return false;
  if(original.some(v=>!found.includes(v)))return false;
@@ -52,6 +56,7 @@ export function normalizeCards(cards,product){
   if(!r.text||!r.text.includes("R$"))continue;
   const value=parseBRL(r.text);
   if(value===null)continue;
+  if(String(product.name).toLowerCase().includes('dualsense') && value<180)continue;
   const couponLabel=String(r.text).match(/(?:^|\s)Cupom\s+([A-Z][A-Z0-9_-]{4,21})(?=\s|$)/);
   const couponCode=couponLabel&&!['COPIAR','CUPONS','DESCONTO','ESGOTADO','ENCERRADO'].includes(couponLabel[1])?couponLabel[1]:null;
   out.set(u.href,{title:r.title.slice(0,170),price:value,couponCode,shop:'KaBuM!',url:u.href,
@@ -86,7 +91,8 @@ try{
  browser=await chromium.launch({headless:true,args:['--disable-dev-shm-usage']});
  const context=await browser.newContext({locale:'pt-BR',timezoneId:'America/Sao_Paulo',viewport:{width:1200,height:780}});
  for(const watch of selection){
-  const url='https://www.kabum.com.br/busca/'+slug(watch.name);
+  const searchTerm=watch.id==='dualsense'?'controle-dualsense-sony-original-ps5':slug(watch.name);
+  const url='https://www.kabum.com.br/busca/'+searchTerm;
   const old=perId.get(watch.id)||{...watch,status:'pending',offers:[],history:[]};
   try{
    const page=await context.newPage();
