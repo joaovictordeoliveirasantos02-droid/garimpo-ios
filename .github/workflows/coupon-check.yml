@@ -23,6 +23,8 @@ jobs:
           found=extract_codes(text)
           assert any(x['code']=='VESTE30' for x in found),found
           assert any(x['code']=='SAUDADE10' for x in found),found
+          generic='Garanta o seu Cupom KaBuM! No código do cupom desejado, insira o cupom copiado nesse campo para aproveitar.'
+          assert extract_codes(generic)==[],extract_codes(generic)
           assert potential({'name':'Tênis Nike 43','category':'Moda'}, {'store':'Nike','type':'nike'}, 'Cupom Nike', [])
           assert potential({'name':'SSD 2TB','category':'Tecnologia'}, {'store':'Nike','type':'nike'}, 'Cupom Nike', []) is None
           print('Testes locais passaram')
