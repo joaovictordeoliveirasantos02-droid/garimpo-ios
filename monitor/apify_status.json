@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "status": "nunca_executado",
+  "lastAttempt": null,
+  "actor": "scrapewise/google-shopping",
+  "maxChargeUsd": 0.1,
+  "message": "Integração preparada, aguardando credencial APIFY_TOKEN no GitHub Actions."
+}
