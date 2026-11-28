@@ -46,7 +46,7 @@ jobs:
         if: always()
         run: node cart-tests/auto-status.mjs
       - name: Salvar relatório no repositório
-        if: always()
+        if: steps.choose.outputs.ready == 'true'
         run: |
           git config user.name "garimpo-bot"
           git config user.email "garimpo-bot@users.noreply.github.com"
