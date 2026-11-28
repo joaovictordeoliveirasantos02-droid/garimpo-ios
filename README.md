@@ -38,3 +38,11 @@ Nunca coloque esses valores no código, nas Issues ou na conversa. A rotina disp
 - `.github/workflows/pages.yml`: publicação do aplicativo.
 
 **Privacidade:** a lista pessoal no dispositivo fica no armazenamento do navegador. O monitoramento por Issues é público e não sincroniza automaticamente a lista local entre dispositivos.
+
+## Busca automática por nome (v1.1)
+
+O GitHub Actions executa `monitor/search_by_name.py` junto com o monitor de links. Ele acompanha a lista inicial em `monitor/catalog.json` e também solicitações abertas pelo botão **🔎 Buscar pelo nome** do app (Issues `[Garimpo] Buscar ...`). O usuário não precisa informar links de anúncios: a busca tenta descobrir produtos e preços por conta própria. Cada ciclo examina até 3 buscas, em rodízio.
+
+Fontes: opcionalmente API de Google Shopping via Serper (`SERPER_API_KEY`, cadastrado em Secrets and variables > Actions); sem essa chave, o script tenta RSS público de buscador e metadados estruturados de lojas permitidas. O fallback é experimental e pode encontrar **zero ofertas**, mesmo para produtos existentes. Não confundir resultados antigos com preços atuais. O aplicativo mostra a data da última oferta verificada. Informações de loja, preço e anúncio exigem validação antes da compra. **Não há garantia de cobertura nacional ou de todos os preços.**
+
+O aplicativo importa os resultados de `monitor/search_results.json`. Para interromper uma busca individual adicionada por Issue, feche a Issue. Os produtos da lista inicial são mantidos em `monitor/catalog.json`.
