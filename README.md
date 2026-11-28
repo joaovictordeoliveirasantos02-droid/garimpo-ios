@@ -4,16 +4,13 @@ Aplicativo web instalável (PWA) para organizar produtos, preços-alvo e consult
 
 ## Publicar no iPhone
 
-1. Abra **Settings > Pages** no repositório GitHub.
-2. Em **Build and deployment > Source**, selecione **GitHub Actions**.
-3. Abra **Actions > Garimpo - Publicar iOS** e clique em **Run workflow** (ou faça um novo commit).
-4. Quando o fluxo concluir com sucesso, acesse: https://joaovictordeoliveirasantos02-droid.github.io/garimpo-ios/
-5. No Safari do iPhone, Compartilhar > Adicionar à Tela de Início.
+O GitHub Pages já foi configurado. Para abrir a versão publicada, acesse: https://joaovictordeoliveirasantos02-droid.github.io/garimpo-ios/
+No Safari do iPhone: Compartilhar > Adicionar à Tela de Início.
 
 ## Monitorar preços automaticamente
 
-1. No aplicativo, cadastre um produto com **preço-alvo** e **link HTTPS** da loja.
-2. Toque em **☁ Monitorar**; o app abre uma nova Issue pré-preenchida no GitHub. Confirme **Submit new issue** na sua conta.
+1. A lista inicial tem buscas por nome. É possível adicionar produtos pelo botão **🔎 Buscar pelo nome**, abrindo uma solicitação no GitHub.
+2. A leitura do Google Shopping via Apify é opcional e depende de uma credencial.
 3. A rotina em **Actions > Garimpo - Monitor automático** tenta consultar as lojas autorizadas **a cada 30 minutos** (os horários podem atrasar). Para a primeira execução, clique em **Run workflow**.
 4. O app lê os preços de **monitor/latest.json**. Quando uma loja bloquear o acesso, o painel mostra erro, e o preço anterior não é tratado como verificação atual.
 5. Para parar de acompanhar um produto, feche a Issue correspondente. Apagar o produto localmente não para o monitoramento em nuvem.
@@ -69,3 +66,28 @@ A validação real do resgate pelo carrinho dependerá de API oficial ou sessão
 - `applied_in_cart` requer diferença positiva no total antes e depois da aplicação. Ainda não prova saldo do cupom até a confirmação do pedido.
 - Nunca insira dados bancários, senhas nem cupons pessoais nos inputs do workflow; em repositório público, entradas e registros podem ficar visíveis. Não há bypass de CAPTCHA ou controles do site.
 - A rotina de carrinho **não** foi integrada ao monitoramento contínuo. A validação de cupons em massa exigiria fontes melhores, estratégia por loja e limites de frequência.
+
+## Apify e Playwright conectados (v1.4, 28/11/2026)
+
+### Fonte opcional Apify
+- `monitor/apify_search.py` integra o Actor `scrapewise/google-shopping`, com buscas de produtos brasileiros pelo nome.
+- `.github/workflows/apify.yml` roda **uma vez por dia às 12:12 UTC**, ou manualmente, e executa testes de normalização.
+- **Sem `APIFY_TOKEN` no GitHub Actions Secrets a integração é desativada e NÃO cobra nem pesquisa nada.** Não inserir token no repositório ou em Issues. Ainda não há credencial nessa conta; o teste sem token passou no Actions.
+- Se configurada a chave, cada execução processa até **dois produtos**, com até quatro anúncios por busca e limite de **US$ 0,10 por execução** no pedido à API. O Apify pode cobrar por uso, conforme o Actor. Não há previsão de preços reais sem chamadas aprovadas à API.
+- O sistema valida moeda BRL, título correspondente, URL HTTPS e valores numéricos e registra `monitor/apify_status.json`. Testes com dados simulados estão em `monitor/test_apify.py`.
+- Uma listagem do Google Shopping não confirma disponibilidade, frete, procedência ou preço final do carrinho.
+
+### Verificador automático de carrinhos
+- `.github/workflows/auto-cart.yml` é agendado **uma vez por dia às 14:42 UTC** e também pode rodar manualmente.
+- `cart-tests/candidate-core.mjs` só permite candidatos que combinam **código visível em fonte oficial (últimas 24h)**, produto compatível e **anúncio de link direto da MESMA loja (últimas 48h)**.
+- Limite de **um teste por execução**, sem login, dados pessoais ou pagamento. Não tenta contornar CAPTCHAs nem burlas de bloqueio.
+- Playwright tenta adicionar ao carrinho, aplicar o código e compara o total antes/depois. Estado `applied_in_cart` indica redução observada naquela sessão, não garantia até o pagamento.
+- Sem candidato, o workflow registra o motivo e não instala nem abre o navegador. Os testes unitários e um carrinho simulado com código aceito/rejeitado são independentes das lojas.
+- Estado público mais recente: `monitor/cart_checks.json`. Evidências efêmeras ficam nos artefatos do GitHub Actions.
+- Não são feitos testes indiscriminados de todos os códigos nos varejistas: bloquear tráfego abusivo e depender de login são limites reais.
+
+### Dados atualizados sem republicar o aplicativo
+O PWA consulta os JSON do branch `main` via `raw.githubusercontent.com`, enquanto o GitHub Pages publica somente mudanças da interface. Se o GitHub atrasar no cache do conteúdo, pode haver atraso entre execução e atualização do painel.
+
+### Privacidade e limites
+A chave Apify e o token Telegram **somente** devem existir em GitHub Actions Secrets; nenhuma credencial é armazenada no PWA. O repositório é público: nomes de produtos monitorados, resultados de pesquisas e cupons divulgados no JSON podem ser vistos por terceiros. Custos do Apify são de responsabilidade da conta que autorizar a chave.
