@@ -27,9 +27,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Montar publicação somente do aplicativo
+        run: |
+          mkdir -p _site
+          cp index.html app.js styles.css sw.js manifest.webmanifest icon.svg _site/
+          test "$(find _site -maxdepth 1 -type f | wc -l)" -eq 6
+          test ! -e _site/monitor
+          test ! -e _site/cart-tests
+          test ! -e _site/.github
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ./_site
       - name: Aguardar artefato ficar disponível no GitHub
         run: sleep 18
       - id: deployment
