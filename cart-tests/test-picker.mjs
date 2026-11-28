@@ -20,3 +20,10 @@ test('recusa códigos expirados, fontes antigas e URL perigosa',()=>{
  assert.equal(validMerchantUrl('https://kabum.com.br.evil.test/x','KaBuM!'),false);
  assert.equal(validMerchantUrl('https://www.kabum.com.br/\nFOO=bar','KaBuM!'),false);
 });
+
+test('cupom vinculado a produto específico não é testado em outro SKU',()=>{
+ const x=structuredClone(src);x.coupons[0].productUrl='https://www.kabum.com.br/produto/9999';
+ assert.equal(candidates(x,products,{checks:[]},now).length,0);
+ x.coupons[0].productUrl='https://www.kabum.com.br/produto/1000';
+ assert.equal(candidates(x,products,{checks:[]},now).length,1);
+});
