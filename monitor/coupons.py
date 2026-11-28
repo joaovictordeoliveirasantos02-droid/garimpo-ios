@@ -74,7 +74,7 @@ def extract_codes(text):
     # A code needs an explicit coupon-context keyword on the official page.
     patterns=[
        re.compile(r"\b(?:USE\s+O\s+|APLIQUE\s+O\s+|COM\s+O\s+)?CUPOM(?:\s+DE\s+DESCONTO|\s+PROMOCIONAL)?\s*[:\-–]?\s*([A-Z][A-Z0-9_-]{3,21})\b",re.I),
-       re.compile(r"\bC[ÓO]DIGO(?:\s+DO\s+CUPOM)?\s*[:\-–]?\s*([A-Z][A-Z0-9_-]{3,21})\b"),
+       re.compile(r"\bC[ÓO]DIGO(?:\s+DO\s+CUPOM)?\s*[:\-–]?\s*([A-Z][A-Z0-9_-]{3,21})\b",re.I),
        re.compile(r"\b([A-Z][A-Z0-9_-]{3,21})\s+(?:COPIAR|Copiar)\s+(?:e\s+conferir|cupom)\b",re.I),
     ]
     found={}
