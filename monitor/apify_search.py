@@ -38,7 +38,7 @@ def normalize(records,watch):
             continue
         title=str(r.get("title") or "").strip()[:160]
         query=watch.get("query") or watch["name"]
-        if not title or not match(query,title):
+        if not title or not match(watch["name"],title):
             continue
         currency=str(r.get("currency") or "BRL").upper()
         if currency not in ("BRL","R$"):continue
