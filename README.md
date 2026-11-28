@@ -59,3 +59,13 @@ O aplicativo importa os resultados de `monitor/search_results.json`. Para interr
 - Fontes que bloquearem robôs serão registradas como falha, jamais como cupom expirado.
 
 A validação real do resgate pelo carrinho dependerá de API oficial ou sessão autenticada autorizada pela loja; não foi implementada.
+
+## Teste experimental de cupom em carrinho (v1.3)
+
+- Acesse **Actions > Garimpo - Teste de carrinho experimental > Run workflow**.
+- Para **teste de demonstração**, deixe o campo `product_url` vazio e `coupon_code` em `TESTE20`. Esse é um carrinho local simulado, que demonstra exclusivamente se o script sabe detectar a redução do valor total.
+- Para **teste de loja real**, informe a URL HTTPS de um produto de loja permitida e um código divulgado publicamente. O teste abre Chromium, tenta adicionar ao carrinho, preenche o código e verifica os valores exibidos. Não acessa login, não insere dados pessoais e não finaliza compras.
+- Depois da execução, baixe o artefato `garimpo-cart-check` para ver `cart-result.json` e screenshot. Os testes são experimentais e o estado `unsupported` significa que o carrinho não foi reconhecido ou o site bloqueou a automação.
+- `applied_in_cart` requer diferença positiva no total antes e depois da aplicação. Ainda não prova saldo do cupom até a confirmação do pedido.
+- Nunca insira dados bancários, senhas nem cupons pessoais nos inputs do workflow; em repositório público, entradas e registros podem ficar visíveis. Não há bypass de CAPTCHA ou controles do site.
+- A rotina de carrinho **não** foi integrada ao monitoramento contínuo. A validação de cupons em massa exigiria fontes melhores, estratégia por loja e limites de frequência.
