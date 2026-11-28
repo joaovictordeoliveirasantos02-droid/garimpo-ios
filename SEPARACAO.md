@@ -1,6 +1,6 @@
 # Separação do Garimpo: frontend público + motor privado
 
-Estado em 28/11/2026: **ETAPA 1 CONCLUÍDA; ETAPA 2 DEPENDE DO REPOSITÓRIO PRIVADO**.
+Estado em 28/11/2026: **APLICATIVO ISOLADO, MOTOR COPIADO E TESTADO NO REPOSITÓRIO PRIVADO. PONTE DE ESCRITA ENTRE REPOSITÓRIOS AINDA AGUARDA SEGREDO GITHUB.**
 
 ## 1. Etapa já aplicada neste repositório público
 
@@ -9,13 +9,15 @@ Estado em 28/11/2026: **ETAPA 1 CONCLUÍDA; ETAPA 2 DEPENDE DO REPOSITÓRIO PRIV
 - `public-data/export_public.py` transforma os dados internos em uma lista explícita de campos públicos. Por padrão, descarta campos desconhecidos, parâmetros de URLs, dados de sessão, cookies, credenciais e erros livres.
 - Os workflows de monitoramento atuais continuam temporariamente neste repositório público para **não interromper a pesquisa** até a conclusão da migração.
 
-## 2. Etapa pendente: criar um repositório privado NOVO
+## 2. Motor privado criado e acessível
 
-Nome proposto: **garimpo-engine** (visibilidade **Private**, vazio, sem README inicial). A integração ChatGPT-GitHub precisa de acesso a esse repositório. A ferramenta disponível nesta conversa consegue ler/criar/editar arquivos em repositórios acessíveis, mas **não tem a função para criar um repositório inteiro**.
+O repositório privado **[garimpo-engine](https://github.com/joaovictordeoliveirasantos02-droid/garimpo-engine)** já foi criado e recebeu os arquivos do monitoramento, Apify, cupons, Playwright e workflows. Os testes unitários passaram.
 
-Atenção: não faça fork ou mudança de visibilidade do `garimpo-ios`. Ele deve permanecer público para continuar hospedando gratuitamente o aplicativo.
+O passo pendente é conceder ao motor privado permissão restrita para **atualizar apenas os resultados filtrados** do repositório público. O segredo do GitHub Actions chamado `GARIMPO_PUBLIC_TOKEN` ainda não foi configurado.
 
-### Arquivos a migrar para o motor privado
+**Até a publicação privada→pública funcionar e ser testada, as rotinas existentes no repositório público permanecerão ativas.** Isso garante que o iPhone continue recebendo atualizações. Nenhuma credencial de loja deve ser cadastrada no repositório público.
+
+### Arquivos já copiados para o motor privado
 
 - `monitor/*.py`, `monitor/catalog.json` e estados da rotina.
 - `cart-tests/*.mjs`, `cart-tests/demo-cart.html`.
