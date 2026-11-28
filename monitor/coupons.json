@@ -1,18 +1,18 @@
 {
-  "lastRun": "2026-11-28T10:38:41+00:00",
+  "lastRun": "2026-11-28T11:04:42+00:00",
   "disclaimer": "Código na fonte oficial não garante saldo, elegibilidade nem desconto no carrinho.",
   "sources": [
     {
       "store": "KaBuM!",
       "url": "https://www.kabum.com.br/hotsite/cupons/",
-      "checkedAt": "2026-11-28T10:38:32+00:00",
+      "checkedAt": "2026-11-28T11:04:34+00:00",
       "status": "ok",
       "found": 0
     },
     {
       "store": "Netshoes",
       "url": "https://www.netshoes.com.br/cupom-netshoes",
-      "checkedAt": "2026-11-28T10:38:33+00:00",
+      "checkedAt": "2026-11-28T11:04:35+00:00",
       "status": "erro_de_consulta",
       "found": 0,
       "error": "HTTP Error 403: Forbidden"
@@ -20,7 +20,7 @@
     {
       "store": "Nike",
       "url": "https://www.nike.com.br/hotsite/cupom-nike",
-      "checkedAt": "2026-11-28T10:38:34+00:00",
+      "checkedAt": "2026-11-28T11:04:36+00:00",
       "status": "erro_de_consulta",
       "found": 0,
       "error": "HTTP Error 403: Forbidden"
@@ -28,7 +28,7 @@
     {
       "store": "Nike",
       "url": "https://www.nike.com.br/hotsite/ofertas",
-      "checkedAt": "2026-11-28T10:38:35+00:00",
+      "checkedAt": "2026-11-28T11:04:37+00:00",
       "status": "erro_de_consulta",
       "found": 0,
       "error": "HTTP Error 403: Forbidden"
@@ -36,7 +36,7 @@
     {
       "store": "Pichau",
       "url": "https://www.pichau.com.br/promocao/cupons",
-      "checkedAt": "2026-11-28T10:38:36+00:00",
+      "checkedAt": "2026-11-28T11:04:38+00:00",
       "status": "erro_de_consulta",
       "found": 0,
       "error": "HTTP Error 403: Forbidden"
@@ -44,7 +44,7 @@
     {
       "store": "Pichau",
       "url": "https://www.pichau.com.br/destaques",
-      "checkedAt": "2026-11-28T10:38:37+00:00",
+      "checkedAt": "2026-11-28T11:04:39+00:00",
       "status": "erro_de_consulta",
       "found": 0,
       "error": "HTTP Error 403: Forbidden"
@@ -52,14 +52,14 @@
     {
       "store": "Mercado Livre",
       "url": "https://www.mercadolivre.com.br/ofertas/cupons",
-      "checkedAt": "2026-11-28T10:38:37+00:00",
+      "checkedAt": "2026-11-28T11:04:39+00:00",
       "status": "ok",
       "found": 0
     },
     {
       "store": "Netshoes",
       "url": "https://www.netshoes.com.br/institucional/regulamentos",
-      "checkedAt": "2026-11-28T10:38:39+00:00",
+      "checkedAt": "2026-11-28T11:04:41+00:00",
       "status": "erro_de_consulta",
       "found": 0,
       "error": "HTTP Error 403: Forbidden"
@@ -67,7 +67,7 @@
     {
       "store": "Sephora",
       "url": "https://www.sephora.com.br/cupom-de-desconto.html",
-      "checkedAt": "2026-11-28T10:38:40+00:00",
+      "checkedAt": "2026-11-28T11:04:41+00:00",
       "status": "erro_de_consulta",
       "found": 0,
       "error": "HTTP Error 403: Forbidden"

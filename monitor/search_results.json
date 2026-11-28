@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-11-28T10:38:32+00:00",
-  "cursor": 12,
+  "lastRun": "2026-11-28T11:04:34+00:00",
+  "cursor": 0,
   "items": [
     {
       "id": "ram-16",
@@ -532,9 +532,14 @@
       "query": "Polo Reserva Aramis Tommy G GG masculina",
       "category": "Moda",
       "target": 180,
-      "status": "pending",
+      "status": "error",
+      "checkedAt": "2026-11-28T11:04:31+00:00",
       "offers": [],
-      "history": []
+      "lastSuccessAt": null,
+      "history": [],
+      "errors": [
+        "Sem anúncios de lojas reconhecidas no índice consultado"
+      ]
     },
     {
       "id": "bermuda",
@@ -542,9 +547,14 @@
       "query": "Bermuda linho masculina 48 50 botão zíper",
       "category": "Moda",
       "target": 180,
-      "status": "pending",
+      "status": "error",
+      "checkedAt": "2026-11-28T11:04:32+00:00",
       "offers": [],
-      "history": []
+      "lastSuccessAt": null,
+      "history": [],
+      "errors": [
+        "Sem anúncios de lojas reconhecidas no índice consultado"
+      ]
     },
     {
       "id": "meias",
@@ -552,14 +562,14 @@
       "query": "kit 3 pares meias Nike Adidas Puma 43",
       "category": "Moda",
       "target": 60,
-      "status": "pending",
+      "status": "error",
+      "checkedAt": "2026-11-28T11:04:33+00:00",
       "offers": [],
-      "history": []
+      "lastSuccessAt": null,
+      "history": [],
+      "errors": [
+        "Sem anúncios de lojas reconhecidas no índice consultado"
+      ]
     }
-  ],
-  "freeCursor": 0,
-  "freeLastRun": "2026-11-28T10:54:42.320Z",
-  "freeAccepted": 24,
-  "freeScanned": 3,
-  "freeParserVersion": 2
+  ]
 }
