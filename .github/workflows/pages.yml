@@ -2,6 +2,14 @@ name: Garimpo - Publicar iOS
 on:
   push:
     branches: [main]
+    paths:
+      - 'index.html'
+      - 'app.js'
+      - 'styles.css'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - 'icon.svg'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
