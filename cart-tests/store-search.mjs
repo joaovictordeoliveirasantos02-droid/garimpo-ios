@@ -46,6 +46,7 @@ export function normalizeCards(cards,product){
   let u;try{u=new URL(r.url)}catch{continue}
   if(u.protocol!=='https:'||u.hostname!=='www.kabum.com.br'||!/^\/produto\/\d+/.test(u.pathname))continue;
   if(!relevant(product.name,r.title))continue;
+  if(!r.text||!r.text.includes("R$"))continue;
   const value=parseBRL(r.text);
   if(value===null)continue;
   out.set(u.href,{title:r.title.slice(0,170),price:value,shop:'KaBuM!',url:u.href,
@@ -63,7 +64,9 @@ async function extract(page){
    if(!box)continue;
    const heading=box.querySelector('h2,h3,[class*="nameCard"],[class*="productName"]');
    const title=(heading?.textContent||a.getAttribute('title')||a.querySelector('img')?.getAttribute('alt')||a.textContent||'').trim().replace(/\s+/g,' ');
-   const text=(box.innerText||'').slice(0,1500);
+   // Price must belong to THIS product anchor. Never use a broad parent card
+   // that could include neighboring products or sidebar promotions.
+   const text=(a.innerText||'').slice(0,1500);
    items.push({url:a.href,title,text});
   }
   return items;
@@ -86,6 +89,12 @@ try{
    const pageText=(await page.locator('body').innerText({timeout:5000})).slice(0,600);
    if(/verifique\s+que\s+voc[eê]\s+[eé]\s+humano|captcha|access denied|acesso negado/i.test(pageText))throw Error('Proteção antibot ou verificação humana');
    const parsed=normalizeCards(await extract(page),watch);
+   if(parsed.length>=4){
+      const counts=new Map();
+      for(const o of parsed)counts.set(o.price,(counts.get(o.price)||0)+1);
+      if(Math.max(...counts.values())/parsed.length>=0.75)
+         throw Error('Valores repetidos de forma suspeita entre cartões diferentes; não serão publicados.');
+   }
    await page.close();
    const other=(old.offers||[]).filter(o=>o.source!=='Página pública de busca KaBuM! (navegador)');
    if(parsed.length){
