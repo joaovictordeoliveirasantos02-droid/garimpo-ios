@@ -9,6 +9,10 @@ class ApifyTests(unittest.TestCase):
       "storeUrl":"https://www.kabum.com.br/produto/123","scrapedAt":"2026-11-28T10:00:00Z"}]
   self.assertEqual(normalize(r,w)[0]["price"],480.9)
   self.assertTrue(normalize(r,w)[0]["directStoreUrl"])
+  r[0]["title"]="SSD Kingston NV3 2TB M.2 NVMe PCIe"
+  self.assertEqual(len(normalize(r,w)),1)
+  r[0]["title"]="SSD Kingston NV3 1TB M.2 NVMe PCIe"
+  self.assertEqual(normalize(r,w),[])
  def test_reject_wrong_currency_and_name(self):
   w={"name":"SSD NVMe 2TB","query":"SSD NVMe M.2 2280 2TB Kingston Crucial"}
   r=[{"title":"SSD NVMe M.2 2280 2TB Kingston Crucial","price":200,"currency":"USD","storeUrl":"https://www.kabum.com.br/p/2"},
