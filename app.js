@@ -1,6 +1,7 @@
 
 'use strict';
 const REPO='joaovictordeoliveirasantos02-droid/garimpo-ios';
+const DATA_ROOT='https://raw.githubusercontent.com/'+REPO+'/main/monitor/';
 const KEY='garimpo-ios-v1-products';
 const $=id=>document.getElementById(id);
 const categories=['Todos','Tecnologia','Games','Perfumes','Moda','Outros'];
@@ -40,7 +41,7 @@ $('export').onclick=$('export-top').onclick=()=>{let b=new Blob([JSON.stringify(
 $('import').onclick=()=>$('import-file').click();$('import-file').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!validList(x.products))throw Error('Arquivo inválido.');if(confirm('Substituir seus produtos pelos dados do backup?')){data=x.products;persist();render();toast('Backup importado.')}}catch(ex){toast('Falha ao importar: '+ex.message)}e.target.value=''};
 async function refreshCloud(){
  try{
-  const [a,b]=await Promise.all([fetch('./monitor/latest.json?t='+Date.now(),{cache:'no-store'}),fetch('./monitor/search_results.json?t='+Date.now(),{cache:'no-store'})]);
+  const [a,b]=await Promise.all([fetch(DATA_ROOT+'latest.json?t='+Date.now(),{cache:'no-store'}),fetch(DATA_ROOT+'search_results.json?t='+Date.now(),{cache:'no-store'})]);
   if(!a.ok||!b.ok)throw Error('dados indisponíveis');
   const [links,names]=await Promise.all([a.json(),b.json()]);
   cloud=Array.isArray(links.items)?links.items:[];
@@ -59,7 +60,7 @@ async function refreshCoupons(){
  const info=$('coupons-info'),list=$('coupons-list');
  if(!info||!list)return;
  try{
-  const r=await fetch('./monitor/coupons.json?t='+Date.now(),{cache:'no-store'});
+  const r=await fetch(DATA_ROOT+'coupons.json?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw new Error('Dados de cupons indisponíveis');
   const payload=await r.json(),all=Array.isArray(payload.coupons)?payload.coupons:[];
   const sourceCount=Array.isArray(payload.sources)?payload.sources.length:0;
@@ -89,7 +90,7 @@ $('coupons-list')?.addEventListener('click',e=>{
 async function refreshIntegrationStatus(){
   const apify=$('apify-info'),cart=$('cart-auto-info');
   try{
-    const r=await fetch('./monitor/apify_status.json?t='+Date.now(),{cache:'no-store'});
+    const r=await fetch(DATA_ROOT+'apify_status.json?t='+Date.now(),{cache:'no-store'});
     if(!r.ok)throw Error();
     const d=await r.json();
     if(apify){
@@ -98,7 +99,7 @@ async function refreshIntegrationStatus(){
     }
   }catch(e){if(apify)apify.textContent='Status do Apify ainda não disponível.'}
   try{
-    const r=await fetch('./monitor/cart_checks.json?t='+Date.now(),{cache:'no-store'});
+    const r=await fetch(DATA_ROOT+'cart_checks.json?t='+Date.now(),{cache:'no-store'});
     if(!r.ok)throw Error();
     const d=await r.json(),one=Array.isArray(d.checks)&&d.checks.length?d.checks[0]:null;
     if(cart)cart.textContent=one?
