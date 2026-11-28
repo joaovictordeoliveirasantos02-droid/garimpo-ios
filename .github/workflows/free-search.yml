@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "garimpo-bot"
           git config user.email "garimpo-bot@users.noreply.github.com"
-          git add monitor/search_results.json
+          git add monitor/search_results.json monitor/listing_coupons.json
           if ! git diff --cached --quiet; then
             git commit -m "Garimpo: registrar buscas em lojas"
             git pull --rebase origin main
