@@ -1,6 +1,293 @@
 {
-  "lastRun": null,
+  "lastRun": "2026-11-28T10:29:31+00:00",
   "disclaimer": "Código na fonte oficial não garante saldo, elegibilidade nem desconto no carrinho.",
-  "sources": [],
-  "coupons": []
+  "sources": [
+    {
+      "store": "KaBuM!",
+      "url": "https://www.kabum.com.br/hotsite/cupons/",
+      "checkedAt": "2026-11-28T10:29:23+00:00",
+      "status": "ok",
+      "found": 5
+    },
+    {
+      "store": "Netshoes",
+      "url": "https://www.netshoes.com.br/cupom-netshoes",
+      "checkedAt": "2026-11-28T10:29:24+00:00",
+      "status": "erro_de_consulta",
+      "found": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "store": "Nike",
+      "url": "https://www.nike.com.br/hotsite/cupom-nike",
+      "checkedAt": "2026-11-28T10:29:25+00:00",
+      "status": "erro_de_consulta",
+      "found": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "store": "Nike",
+      "url": "https://www.nike.com.br/hotsite/ofertas",
+      "checkedAt": "2026-11-28T10:29:26+00:00",
+      "status": "erro_de_consulta",
+      "found": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "store": "Pichau",
+      "url": "https://www.pichau.com.br/promocao/cupons",
+      "checkedAt": "2026-11-28T10:29:27+00:00",
+      "status": "erro_de_consulta",
+      "found": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "store": "Pichau",
+      "url": "https://www.pichau.com.br/destaques",
+      "checkedAt": "2026-11-28T10:29:28+00:00",
+      "status": "erro_de_consulta",
+      "found": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "store": "Mercado Livre",
+      "url": "https://www.mercadolivre.com.br/ofertas/cupons",
+      "checkedAt": "2026-11-28T10:29:28+00:00",
+      "status": "ok",
+      "found": 0
+    },
+    {
+      "store": "Netshoes",
+      "url": "https://www.netshoes.com.br/institucional/regulamentos",
+      "checkedAt": "2026-11-28T10:29:29+00:00",
+      "status": "erro_de_consulta",
+      "found": 0,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "store": "Sephora",
+      "url": "https://www.sephora.com.br/cupom-de-desconto.html",
+      "checkedAt": "2026-11-28T10:29:30+00:00",
+      "status": "erro_de_consulta",
+      "found": 0,
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "coupons": [
+    {
+      "store": "KaBuM!",
+      "sourceUrl": "https://www.kabum.com.br/hotsite/cupons/",
+      "code": "KABUM",
+      "excerpt": "Logotipo KaBuM! Voltar para o site Garanta o seu Cupom* KaBuM! Ninja Como utilizar o seu Cupom KaBuM!? Relaxa, o Ninja te conta! Para aproveitar os cupons de descontos que você encontrar por aqui é bem simples: Como utilizar seu cupom 1. Clique no botão copiar ou toque no código do cupom desejado para copiá-lo. Como ut",
+      "discount": null,
+      "rules": [],
+      "expiresAt": null,
+      "firstSeen": "2026-11-28T10:29:24+00:00",
+      "lastSeen": "2026-11-28T10:29:24+00:00",
+      "availability": "publicado_na_fonte_oficial",
+      "checkoutValidated": false,
+      "matches": [
+        {
+          "productId": "ram-16",
+          "product": "RAM DDR5 16GB SO-DIMM 5600",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "ssd-1",
+          "product": "SSD NVMe 1TB",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "ssd-2",
+          "product": "SSD NVMe 2TB",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "dualsense",
+          "product": "Controle DualSense PS5",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        }
+      ]
+    },
+    {
+      "store": "KaBuM!",
+      "sourceUrl": "https://www.kabum.com.br/hotsite/cupons/",
+      "code": "DESEJADO",
+      "excerpt": "ui é bem simples: Como utilizar seu cupom 1. Clique no botão copiar ou toque no código do cupom desejado para copiá-lo. Como utilizar seu cupom 2. Clique em “Ver ofertas” para se dirigir para a página do produto desejado. Como utilizar seu cupom 3. No seu carrinho, adicione o cupom copiado antes de finalizar a compra e",
+      "discount": null,
+      "rules": [],
+      "expiresAt": null,
+      "firstSeen": "2026-11-28T10:29:24+00:00",
+      "lastSeen": "2026-11-28T10:29:24+00:00",
+      "availability": "publicado_na_fonte_oficial",
+      "checkoutValidated": false,
+      "matches": [
+        {
+          "productId": "ram-16",
+          "product": "RAM DDR5 16GB SO-DIMM 5600",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "ssd-1",
+          "product": "SSD NVMe 1TB",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "ssd-2",
+          "product": "SSD NVMe 2TB",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "dualsense",
+          "product": "Controle DualSense PS5",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        }
+      ]
+    },
+    {
+      "store": "KaBuM!",
+      "sourceUrl": "https://www.kabum.com.br/hotsite/cupons/",
+      "code": "COPIADO",
+      "excerpt": "para a página do produto desejado. Como utilizar seu cupom 3. No seu carrinho, adicione o cupom copiado antes de finalizar a compra e confirme. Cupons pra ativar em breve Se liga nos descontos que vão ser desbloqueados pra você! Cupons Encerrados Perguntas Frequentes Tem alguma dúvida? A gente responde às perguntas mai",
+      "discount": null,
+      "rules": [],
+      "expiresAt": null,
+      "firstSeen": "2026-11-28T10:29:24+00:00",
+      "lastSeen": "2026-11-28T10:29:24+00:00",
+      "availability": "publicado_na_fonte_oficial",
+      "checkoutValidated": false,
+      "matches": [
+        {
+          "productId": "ram-16",
+          "product": "RAM DDR5 16GB SO-DIMM 5600",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "ssd-1",
+          "product": "SSD NVMe 1TB",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "ssd-2",
+          "product": "SSD NVMe 2TB",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "dualsense",
+          "product": "Controle DualSense PS5",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        }
+      ]
+    },
+    {
+      "store": "KaBuM!",
+      "sourceUrl": "https://www.kabum.com.br/hotsite/cupons/",
+      "code": "NESSE",
+      "excerpt": "lize o campo para inserir o código promocional na finalização da compra. Cole o código do cupom nesse campo, confirme e o desconto será aplicado! Por fim, confira se o código do cupom foi aplicado corretamente e se o preço final reflete o desconto. Se tudo estiver correto, você está pronto para finalizar sua compra no ",
+      "discount": null,
+      "rules": [],
+      "expiresAt": null,
+      "firstSeen": "2026-11-28T10:29:24+00:00",
+      "lastSeen": "2026-11-28T10:29:24+00:00",
+      "availability": "publicado_na_fonte_oficial",
+      "checkoutValidated": false,
+      "matches": [
+        {
+          "productId": "ram-16",
+          "product": "RAM DDR5 16GB SO-DIMM 5600",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "ssd-1",
+          "product": "SSD NVMe 1TB",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "ssd-2",
+          "product": "SSD NVMe 2TB",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "dualsense",
+          "product": "Controle DualSense PS5",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        }
+      ]
+    },
+    {
+      "store": "KaBuM!",
+      "sourceUrl": "https://www.kabum.com.br/hotsite/cupons/",
+      "code": "PERTENCE",
+      "excerpt": "do para determinados produtos ou ofertas. Para descobrir para qual produto ou categoria o cupom pertence, verifique as informações aqui na nossa página de cupons. Se preferir, você pode clicar em “Ver Ofertas” e será diretamente encaminhado para a página do produto elegível. Assim, fica fácil saber onde e como usar seu",
+      "discount": null,
+      "rules": [],
+      "expiresAt": null,
+      "firstSeen": "2026-11-28T10:29:24+00:00",
+      "lastSeen": "2026-11-28T10:29:24+00:00",
+      "availability": "publicado_na_fonte_oficial",
+      "checkoutValidated": false,
+      "matches": [
+        {
+          "productId": "ram-16",
+          "product": "RAM DDR5 16GB SO-DIMM 5600",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "ssd-1",
+          "product": "SSD NVMe 1TB",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "ssd-2",
+          "product": "SSD NVMe 2TB",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        },
+        {
+          "productId": "dualsense",
+          "product": "Controle DualSense PS5",
+          "status": "compatibilidade_nao_comprovada",
+          "why": "Loja/categoria potencialmente compatíveis, mas sem prova de que o item participa.",
+          "offer": null
+        }
+      ]
+    }
+  ]
 }
