@@ -71,8 +71,24 @@ try{
   const toggle=await pick([page.getByRole('button',{name:/cupom|c[oó]digo promocional/i}),page.getByText(/adicionar cupom|tenho um cupom|usar cupom|inserir cupom|c[oó]digo de desconto/i)]);
   if(toggle)await toggle.click({timeout:3000}).catch(()=>{});
  }
- const input=await pick([page.getByRole('textbox',{name:/cupom|c[oó]digo promocional|c[oó]digo de desconto/i}),page.locator('input[placeholder*="upom"]'),page.locator('input[name*="coupon"]'),page.locator('#coupon')]);
- if(!input){out.status='unsupported';out.reason='Campo do cupom ausente ou restrito ao login/app. Página visitada: '+page.url();throw Error(out.reason)}
+ let input=await pick([page.getByRole('textbox',{name:/cupom|c[oó]digo promocional|c[oó]digo de desconto/i}),page.locator('input[placeholder*="upom"]'),page.locator('input[name*="coupon"]'),page.locator('#coupon')]);
+ if(!input && store==='www.kabum.com.br' && page.url().startsWith('https://www.kabum.com.br/carrinho')){
+   const continueButton=await pick([page.getByRole('button',{name:/^continuar$/i})]);
+   if(continueButton){
+     await continueButton.click({timeout:5000}).catch(()=>{});
+     await page.waitForTimeout(1500);
+     out.nextStepUrl=page.url();
+     // Never submit any login, address, payment, review or place-order form.
+     input=await pick([page.getByRole('textbox',{name:/cupom|c[oó]digo promocional|c[oó]digo de desconto/i}),
+       page.locator('input[placeholder*="upom"]'),page.locator('input[name*="coupon"]')]);
+   }
+ }
+
+ if(!input){
+   out.status='unsupported';
+   out.reason='Campo de cupom indisponível antes de login/endereço: '+page.url();
+   throw Error(out.reason);
+ }
  const sum=async()=>{
   const els=[page.locator('#total'),page.locator('[data-testid="cart-total"]'),page.locator('[data-testid="order-total"]'),page.locator('[data-testid="total-price"]'),page.locator('[class*="grand-total"]'),page.locator('[class*="order-total"]'),page.locator('[class*="total-price"]')];
   for(const loc of els){
