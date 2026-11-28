@@ -24,10 +24,11 @@ SOURCES=[
     {"store":"KaBuM!","url":"https://www.kabum.com.br/hotsite/cupons/","type":"tech"},
     {"store":"Netshoes","url":"https://www.netshoes.com.br/cupom-netshoes","type":"fashion"},
     {"store":"Nike","url":"https://www.nike.com.br/hotsite/cupom-nike","type":"nike"},
+    {"store":"Nike","url":"https://www.nike.com.br/hotsite/ofertas","type":"nike"},
     {"store":"Pichau","url":"https://www.pichau.com.br/promocao/cupons","type":"tech"},
     {"store":"Pichau","url":"https://www.pichau.com.br/destaques","type":"tech"},
     {"store":"Mercado Livre","url":"https://www.mercadolivre.com.br/ofertas/cupons","type":"market"},
-    {"store":"Hering","url":"https://www.hering.com.br/home/masculino","type":"fashion"},
+    {"store":"Netshoes","url":"https://www.netshoes.com.br/institucional/regulamentos","type":"fashion"},
     {"store":"Sephora","url":"https://www.sephora.com.br/cupom-de-desconto.html","type":"perfume"},
 ]
 EXCLUDE={"CUPOM","CUPONS","DESCONTO","DESCONTOS","CODIGO","CÓDIGO","PROMOCAO",
@@ -123,8 +124,6 @@ def potential(product,source,excerpt,rule_names):
     cat=norm(product.get("category",""))
     kind=source["type"]
     store=source["store"]
-    if store=="Mercado Livre" and any(k in p for k in ("nike","puma","sony","dualsense")):
-        return {"status":"excluido_por_marca","why":"O regulamento de cupons do Mercado Livre informa exclusões de marcas como Nike, Puma e Sony; confira a campanha específica."}
     if kind=="nike" and "nike" not in p:return None
     if kind=="fashion" and cat!="moda":return None
     if kind=="tech" and cat not in ("tecnologia","games"):return None
