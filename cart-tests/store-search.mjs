@@ -1,0 +1,112 @@
+import {chromium} from 'playwright';
+import {readFileSync,writeFileSync} from 'node:fs';
+const base=new URL('../',import.meta.url);
+const load=(p)=>JSON.parse(readFileSync(new URL(p,base),'utf8'));
+const write=(p,v)=>writeFileSync(new URL(p,base),JSON.stringify(v,null,2)+'\n','utf8');
+const catalog=load('monitor/catalog.json'),state=load('monitor/search_results.json');
+const LIMIT=3;
+const cursor=Number.isInteger(state.freeCursor)?state.freeCursor%catalog.length:0;
+const selection=Array.from({length:Math.min(LIMIT,catalog.length)},(_,i)=>catalog[(cursor+i)%catalog.length]);
+const slug=t=>t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+export function digits(text){
+ return [...String(text).toLowerCase().replace(/(\d+)\s+(tb|gb|mhz)\b/g,'$1$2').matchAll(/\b(\d+(?:tb|gb|mhz))\b/g)].map(x=>x[1]);
+}
+export function relevant(name,title){
+ const a=slug(name).split('-').filter(x=>x.length>2),b=slug(title).split('-');
+ const original=digits(name),found=digits(title);
+ if(original.some(v=>!found.includes(v)))return false;
+ // Avoid mixing 1TB and 2TB products if query includes a capacity.
+ if(original.some(v=>/tb|gb/.test(v))&&found.some(v=>/tb|gb/.test(v)&&!original.includes(v)))return false;
+ const common=new Set(a.filter(x=>b.includes(x)));
+ return common.size>=Math.min(a.length,2)||common.size/a.length>=0.6;
+}
+export function parseBRL(text){
+ const hits=[];
+ const rx=/R\$\s*(\d{1,3}(?:\.\d{3})*(?:,\d{2})|\d+(?:,\d{2})?)/gi;
+ for(const m of String(text).matchAll(rx)){
+  const before=String(text).slice(Math.max(0,m.index-18),m.index);
+  if(/\b\d{1,2}\s*x\s*(?:sem\s+juros\s*)?(?:de)?\s*$/i.test(before))continue;
+  const n=Number(m[1].replace(/\./g,'').replace(',','.'));
+  if(Number.isFinite(n)&&n>=30&&n<500000)hits.push(n);
+ }
+ if(!hits.length)return null;
+ return Math.round(Math.min(...hits)*100)/100;
+}
+export function normalizeCards(cards,product){
+ const out=new Map();
+ for(const r of cards){
+  if(!r||typeof r.title!=='string'||typeof r.url!=='string')continue;
+  let u;try{u=new URL(r.url)}catch{continue}
+  if(u.protocol!=='https:'||u.hostname!=='www.kabum.com.br'||!/^\/produto\/\d+/.test(u.pathname))continue;
+  if(!relevant(product.name,r.title))continue;
+  const value=parseBRL(r.text);
+  if(value===null)continue;
+  out.set(u.href,{title:r.title.slice(0,170),price:value,shop:'KaBuM!',url:u.href,
+   source:'Página pública de busca KaBuM! (navegador)',checkedAt:new Date().toISOString(),
+   directStoreUrl:true});
+ }
+ return [...out.values()].sort((a,b)=>a.price-b.price).slice(0,8);
+}
+async function extract(page){
+ return page.evaluate(()=>{
+  const anchors=[...document.querySelectorAll('a[href*="/produto/"]')].slice(0,180);
+  const items=[];
+  for(const a of anchors){
+   const box=a.closest('article,li,[data-testid*="product"],[class*="productCard"],[class*="product-card"]')||a.parentElement?.parentElement;
+   if(!box)continue;
+   const heading=box.querySelector('h2,h3,[class*="nameCard"],[class*="productName"]');
+   const title=(heading?.textContent||a.getAttribute('title')||a.querySelector('img')?.getAttribute('alt')||a.textContent||'').trim().replace(/\s+/g,' ');
+   const text=(box.innerText||'').slice(0,1500);
+   items.push({url:a.href,title,text});
+  }
+  return items;
+ });
+}
+const perId=new Map((state.items||[]).map(p=>[p.id,p]));
+let browser=null,scanned=0,accepted=0;
+try{
+ browser=await chromium.launch({headless:true,args:['--disable-dev-shm-usage']});
+ const context=await browser.newContext({locale:'pt-BR',timezoneId:'America/Sao_Paulo',viewport:{width:1200,height:780}});
+ for(const watch of selection){
+  const url='https://www.kabum.com.br/busca/'+slug(watch.name);
+  const old=perId.get(watch.id)||{...watch,status:'pending',offers:[],history:[]};
+  try{
+   const page=await context.newPage();
+   const response=await page.goto(url,{timeout:30000,waitUntil:'domcontentloaded'});
+   if(!response||response.status()>=400)throw Error('Loja respondeu HTTP '+response?.status());
+   await page.waitForTimeout(1900);
+   const pageText=(await page.locator('body').innerText({timeout:5000})).slice(0,600);
+   if(/verifique\s+que\s+voc[eê]\s+[eé]\s+humano|captcha|access denied|acesso negado/i.test(pageText))throw Error('Proteção antibot ou verificação humana');
+   const parsed=normalizeCards(await extract(page),watch);
+   await page.close();
+   const other=(old.offers||[]).filter(o=>o.source!=='Página pública de busca KaBuM! (navegador)');
+   if(parsed.length){
+    const merged=new Map([...other,...parsed].filter(o=>o?.url).map(o=>[o.url,o]));
+    old.offers=[...merged.values()].sort((a,b)=>a.price-b.price).slice(0,12);
+    old.lastSuccessAt=new Date().toISOString();
+    old.history=[...(old.history||[]),{at:old.lastSuccessAt,price:parsed[0].price,source:'KaBuM!'}].slice(-90);
+    old.status='ok';old.errors=[];
+   }else{
+    old.offers=other;old.status=other.length?'ok':'no_results';
+    old.errors=['Nenhum cartão de produto com preço confiável localizado nesta vitrine.'];
+   }
+   scanned++;accepted+=parsed.length;
+   console.log('Loja: '+watch.name+' • cartões aceitos: '+parsed.length+' • '+(parsed[0]?.price??'sem preço confirmado'));
+  }catch(e){
+   old.errors=['Consulta a KaBuM!: '+String(e.message||e).slice(0,180)];
+   old.checkedAt=new Date().toISOString();
+   if(!(old.offers||[]).length)old.status='error';
+   console.log('Loja: '+watch.name+' • indisponível: '+old.errors[0]);
+  }
+  old.id=watch.id;perId.set(watch.id,old);
+  await new Promise(r=>setTimeout(r,600));
+ }
+ await context.close();
+}finally{await browser?.close().catch(()=>{})}
+state.items=catalog.map(x=>perId.get(x.id)||{...x,status:'pending',offers:[],history:[]});
+state.freeCursor=(cursor+selection.length)%catalog.length;
+state.freeLastRun=new Date().toISOString();
+state.freeAccepted=accepted;
+state.freeScanned=scanned;
+write('monitor/search_results.json',state);
+console.log(JSON.stringify({freeLastRun:state.freeLastRun,scanned,accepted,nextCursor:state.freeCursor}));
