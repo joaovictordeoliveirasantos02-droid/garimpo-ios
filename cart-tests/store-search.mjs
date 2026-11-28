@@ -6,6 +6,7 @@ const base=new URL('../',import.meta.url);
 const load=(p)=>JSON.parse(readFileSync(new URL(p,base),'utf8'));
 const write=(p,v)=>writeFileSync(new URL(p,base),JSON.stringify(v,null,2)+'\n','utf8');
 const catalog=load('monitor/catalog.json'),state=load('monitor/search_results.json');
+const listingCoupons=load('monitor/listing_coupons.json');
 const LIMIT=3;
 const cursor=Number.isInteger(state.freeCursor)?state.freeCursor%catalog.length:0;
 const selection=Array.from({length:Math.min(LIMIT,catalog.length)},(_,i)=>catalog[(cursor+i)%catalog.length]);
@@ -50,7 +51,9 @@ export function normalizeCards(cards,product){
   if(!r.text||!r.text.includes("R$"))continue;
   const value=parseBRL(r.text);
   if(value===null)continue;
-  out.set(u.href,{title:r.title.slice(0,170),price:value,shop:'KaBuM!',url:u.href,
+  const couponLabel=String(r.text).match(/(?:^|\s)Cupom\s+([A-Z][A-Z0-9_-]{4,21})(?=\s|$)/);
+  const couponCode=couponLabel&&!['COPIAR','CUPONS','DESCONTO','ESGOTADO','ENCERRADO'].includes(couponLabel[1])?couponLabel[1]:null;
+  out.set(u.href,{title:r.title.slice(0,170),price:value,couponCode,shop:'KaBuM!',url:u.href,
    source:'Página pública de busca KaBuM! (navegador)',checkedAt:new Date().toISOString(),
    directStoreUrl:true});
  }
@@ -76,6 +79,8 @@ async function extract(page){
 async function main(){
 const perId=new Map((state.items||[]).map(p=>[p.id,p]));
 let browser=null,scanned=0,accepted=0;
+const previousCoupons=(listingCoupons.coupons||[]).filter(c=>c&&c.store==='KaBuM!'&&c.productUrl);
+let nextCoupons=[...previousCoupons];
 try{
  browser=await chromium.launch({headless:true,args:['--disable-dev-shm-usage']});
  const context=await browser.newContext({locale:'pt-BR',timezoneId:'America/Sao_Paulo',viewport:{width:1200,height:780}});
@@ -98,6 +103,15 @@ try{
    }
    await page.close();
    const other=(old.offers||[]).filter(o=>o.source!=='Página pública de busca KaBuM! (navegador)');
+   nextCoupons=nextCoupons.filter(c=>c.productId!==watch.id);
+   for(const offer of parsed.filter(o=>o.couponCode)){
+     nextCoupons.push({store:'KaBuM!',code:offer.couponCode,sourceUrl:offer.url,productUrl:offer.url,
+       productId:watch.id,availability:'publicado_na_fonte_oficial',checkoutValidated:false,
+       lastSeen:new Date().toISOString(),firstSeen:new Date().toISOString(),rules:['cupom divulgado no anúncio específico'],
+       matches:[{productId:watch.id,product:watch.name,status:'pode_ser_compativel_com_restricoes',
+       why:'Código exibido no anúncio específico. Verificar elegibilidade no carrinho.',offer:{url:offer.url,listedPrice:offer.price,checkedAt:offer.checkedAt}}],
+       discount:null,excerpt:'Cupom '+offer.couponCode+' divulgado na página pública de busca da loja.'});
+   }
    if(parsed.length){
     const merged=new Map([...other,...parsed].filter(o=>o?.url).map(o=>[o.url,o]));
     old.offers=[...merged.values()].sort((a,b)=>a.price-b.price).slice(0,12);
@@ -127,6 +141,9 @@ state.freeLastRun=new Date().toISOString();
 state.freeAccepted=accepted;
 state.freeScanned=scanned;
 write('monitor/search_results.json',state);
+listingCoupons.coupons=nextCoupons.filter(c=>Date.now()-Date.parse(c.lastSeen)<86400000).slice(-60);
+listingCoupons.lastRun=new Date().toISOString();
+write('monitor/listing_coupons.json',listingCoupons);
 console.log(JSON.stringify({freeLastRun:state.freeLastRun,scanned,accepted,nextCursor:state.freeCursor}));
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===resolve(process.argv[1]))main().catch(e=>{console.error(e);process.exitCode=1});
