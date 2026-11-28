@@ -13,7 +13,8 @@ on:
         type: string
   push:
     paths:
-      - 'cart-tests/**'
+      - 'cart-tests/run.mjs'
+      - 'cart-tests/demo-cart.html'
       - '.github/workflows/cart-test.yml'
 permissions:
   contents: read
