@@ -1,5 +1,7 @@
 import {chromium} from 'playwright';
 import {readFileSync,writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
 const base=new URL('../',import.meta.url);
 const load=(p)=>JSON.parse(readFileSync(new URL(p,base),'utf8'));
 const write=(p,v)=>writeFileSync(new URL(p,base),JSON.stringify(v,null,2)+'\n','utf8');
@@ -14,6 +16,11 @@ export function digits(text){
 export function relevant(name,title){
  const a=slug(name).split('-').filter(x=>x.length>2),b=slug(title).split('-');
  const original=digits(name),found=digits(title);
+ const category=slug(name);
+ const headline=slug(title);
+ if(category.startsWith('ram-')&&!/(?:^|-)(?:ram|memoria)(?:-|$)/.test(headline))return false;
+ if(category.startsWith('ssd-')&&!/(?:^|-)ssd(?:-|$)/.test(headline))return false;
+ if(category.includes('5600')&&!headline.includes('5600'))return false;
  if(original.some(v=>!found.includes(v)))return false;
  // Avoid mixing 1TB and 2TB products if query includes a capacity.
  if(original.some(v=>/tb|gb/.test(v))&&found.some(v=>/tb|gb/.test(v)&&!original.includes(v)))return false;
@@ -62,6 +69,7 @@ async function extract(page){
   return items;
  });
 }
+async function main(){
 const perId=new Map((state.items||[]).map(p=>[p.id,p]));
 let browser=null,scanned=0,accepted=0;
 try{
@@ -110,3 +118,5 @@ state.freeAccepted=accepted;
 state.freeScanned=scanned;
 write('monitor/search_results.json',state);
 console.log(JSON.stringify({freeLastRun:state.freeLastRun,scanned,accepted,nextCursor:state.freeCursor}));
+}
+if(process.argv[1]&&fileURLToPath(import.meta.url)===resolve(process.argv[1]))main().catch(e=>{console.error(e);process.exitCode=1});
