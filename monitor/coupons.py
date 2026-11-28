@@ -204,3 +204,5 @@ def scan():
     COUPONS.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Cupons identificados/retidos:",len(coupons))
 if __name__=="__main__":scan()
+
+# Testes de regressão: buscar apenas em fontes oficiais, sem promessa de checkout.
