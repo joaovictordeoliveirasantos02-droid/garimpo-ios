@@ -59,13 +59,20 @@ try{
  await page.waitForTimeout(1200);
  const cart=await pick([page.getByRole('link',{name:/ver carrinho|ir para o carrinho|carrinho de compras/i}),page.locator('a[href*="/carrinho"]'),page.locator('a[href*="/cart"]')]);
  if(cart){await cart.click({timeout:5000}).catch(()=>{});await page.waitForTimeout(800)}
+ // Some storefronts show a toast and cart counter but no accessible cart link.
+ // Navigate to the documented basket route, never to payment or order submission.
+ if(store==='www.kabum.com.br'&&page.url().includes('/produto/')){
+   await page.goto('https://www.kabum.com.br/carrinho',{waitUntil:'domcontentloaded',timeout:25000}).catch(()=>{});
+   await page.waitForTimeout(1200);
+ }
+ out.cartPageUrl=page.url();
  const couponInput=await pick([page.getByRole('textbox',{name:/cupom|c[oó]digo promocional|c[oó]digo de desconto/i}),page.locator('input[placeholder*="upom"]'),page.locator('input[name*="coupon"]'),page.locator('#coupon')]);
  if(!couponInput){
-  const toggle=await pick([page.getByRole('button',{name:/cupom|c[oó]digo promocional/i}),page.getByText(/adicionar cupom|tenho um cupom/i)]);
+  const toggle=await pick([page.getByRole('button',{name:/cupom|c[oó]digo promocional/i}),page.getByText(/adicionar cupom|tenho um cupom|usar cupom|inserir cupom|c[oó]digo de desconto/i)]);
   if(toggle)await toggle.click({timeout:3000}).catch(()=>{});
  }
  const input=await pick([page.getByRole('textbox',{name:/cupom|c[oó]digo promocional|c[oó]digo de desconto/i}),page.locator('input[placeholder*="upom"]'),page.locator('input[name*="coupon"]'),page.locator('#coupon')]);
- if(!input){out.status='unsupported';out.reason='Campo do cupom ausente ou restrito ao login/app.';throw Error(out.reason)}
+ if(!input){out.status='unsupported';out.reason='Campo do cupom ausente ou restrito ao login/app. Página visitada: '+page.url();throw Error(out.reason)}
  const sum=async()=>{
   const els=[page.locator('#total'),page.locator('[data-testid="cart-total"]'),page.locator('[data-testid="order-total"]'),page.locator('[data-testid="total-price"]'),page.locator('[class*="grand-total"]'),page.locator('[class*="order-total"]'),page.locator('[class*="total-price"]')];
   for(const loc of els){
