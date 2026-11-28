@@ -5,6 +5,8 @@ import {candidates} from './candidate-core.mjs';
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const load=p=>JSON.parse(readFileSync(resolve(ROOT,p),'utf8'));
 const coupons=load('monitor/coupons.json');
+const listing=load('monitor/listing_coupons.json');
+coupons.coupons=[...(coupons.coupons||[]),...(listing.coupons||[])];
 const searches=load('monitor/search_results.json');
 const previous=load('monitor/cart_checks.json');
 const choices=candidates(coupons,searches,previous);
