@@ -1,6 +1,6 @@
 {
-  "lastRun": null,
-  "status": "nunca_executado",
-  "message": "Nenhum cupom testado no carrinho real.",
+  "lastRun": "2026-11-28T10:39:06.041Z",
+  "status": "sem_candidatos",
+  "message": "Não havia cupom recente e anúncio correspondente com link direto da mesma loja.",
   "checks": []
 }
