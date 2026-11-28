@@ -85,5 +85,29 @@ $('coupons-list')?.addEventListener('click',e=>{
  else toast('Copie manualmente: '+code);
 });
 
-render();refreshCloud();refreshCoupons();
+
+async function refreshIntegrationStatus(){
+  const apify=$('apify-info'),cart=$('cart-auto-info');
+  try{
+    const r=await fetch('./monitor/apify_status.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw Error();
+    const d=await r.json();
+    if(apify){
+      if(!d.enabled)apify.textContent='Apify (Google Shopping): pronto no GitHub, mas sem chave autorizada. Nenhuma consulta paga executada.';
+      else apify.textContent='Apify: '+(d.status==='ok'?d.acceptedOffers+' anúncios aceitos na última execução':d.status==='erro'?'falha na consulta':'consulta agendada')+' • '+(d.lastAttempt?new Date(d.lastAttempt).toLocaleString('pt-BR'):'sem data')+'. Os preços são anúncios, não valores finais.';
+    }
+  }catch(e){if(apify)apify.textContent='Status do Apify ainda não disponível.'}
+  try{
+    const r=await fetch('./monitor/cart_checks.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw Error();
+    const d=await r.json(),one=Array.isArray(d.checks)&&d.checks.length?d.checks[0]:null;
+    if(cart)cart.textContent=one?
+      'Último carrinho real: '+one.product+' • '+one.store+' • '+(one.status==='applied_in_cart'?'desconto observado de '+brl(one.discount):one.status==='rejected'?'cupom rejeitado':'não confirmado ('+one.status+')')+' • '+new Date(one.testedAt).toLocaleString('pt-BR')+'. Nunca finaliza pedidos.':
+      'Teste automático de carrinho: '+(d.lastRun?'última busca de candidatos em '+new Date(d.lastRun).toLocaleString('pt-BR'):'ainda não executado')+' • nenhum cupom e oferta compatíveis confirmados.';
+  }catch(e){if(cart)cart.textContent='Status do teste automático de carrinho ainda não disponível.'}
+}
+$('refresh-cloud')?.addEventListener('click',refreshIntegrationStatus);
+$('refresh-coupons')?.addEventListener('click',refreshIntegrationStatus);
+
+render();refreshCloud();refreshCoupons();refreshIntegrationStatus();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline indisponível:',e));
