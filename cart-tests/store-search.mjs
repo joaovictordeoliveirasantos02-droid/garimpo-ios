@@ -21,6 +21,7 @@ export function relevant(name,title){
  const headline=slug(title);
  if(category.startsWith('ram-')&&!/(?:^|-)(?:ram|memoria)(?:-|$)/.test(headline))return false;
  if(category.startsWith('ssd-')&&!/(?:^|-)ssd(?:-|$)/.test(headline))return false;
+ if(category.includes('nvme')&&!headline.includes('nvme'))return false;
  if(category.includes('5600')&&!headline.includes('5600'))return false;
  if(category.includes('so-dimm')&&!/(?:so[- ]?dimm|sodimm|notebook)/i.test(title))return false;
  if(original.some(v=>!found.includes(v)))return false;
