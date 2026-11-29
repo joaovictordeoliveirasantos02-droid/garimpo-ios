@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-11-29T00:49:47+00:00",
-  "freeLastRun": "2026-11-29T07:43:08.405Z",
-  "freeAccepted": 22,
+  "lastRun": "2026-11-29T08:40:48+00:00",
+  "freeLastRun": null,
+  "freeAccepted": 0,
   "items": [
     {
       "id": "ram-16",
@@ -437,7 +437,7 @@
       "category": "Perfumes",
       "target": 400.0,
       "status": "error",
-      "checkedAt": "2026-11-28T10:52:22.081Z",
+      "checkedAt": "2026-11-29T08:40:45+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
@@ -448,7 +448,7 @@
       "category": "Perfumes",
       "target": 400.0,
       "status": "error",
-      "checkedAt": "2026-11-28T10:52:22.734Z",
+      "checkedAt": "2026-11-29T08:40:46+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
@@ -459,7 +459,7 @@
       "category": "Perfumes",
       "target": 400.0,
       "status": "error",
-      "checkedAt": "2026-11-28T10:52:23.385Z",
+      "checkedAt": "2026-11-29T08:40:47+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
