@@ -1,7 +1,7 @@
 {
   "lastRun": "2026-12-05T04:43:02+00:00",
-  "freeLastRun": null,
-  "freeAccepted": 0,
+  "freeLastRun": "2026-12-05T08:05:01.334Z",
+  "freeAccepted": 21,
   "items": [
     {
       "id": "ram-16",
@@ -10,7 +10,7 @@
       "target": null,
       "status": "ok",
       "checkedAt": "2026-12-04T07:19:49+00:00",
-      "lastSuccessAt": "2026-12-04T21:00:12.996Z",
+      "lastSuccessAt": "2026-12-05T08:04:52.928Z",
       "offers": [
         {
           "title": "Memória Ram Notebook Kingston Ddr5 16gb 5600mhz Kcp556ss8-16 So-dimm 1.2v Alta Performance Gaming UpgradeR$4.227,25No PIX ou 10x de R$ 422,72",
@@ -18,7 +18,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/1056274/memoria-ram-notebook-kingston-ddr5-16gb-5600mhz-kcp556ss8-16-so-dimm-1-2v-alta-performance-gaming-upgrade",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:12.907Z",
+          "checkedAt": "2026-12-05T08:04:52.894Z",
           "directStoreUrl": true
         },
         {
@@ -27,7 +27,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/1077325/memoria-ram-para-notebook-adata-ddr5-16gb-5600mhz-ad5s560016g-s-sodimm-so-dimm-cl46-1-1v-modulo-unico-desempenho",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:12.906Z",
+          "checkedAt": "2026-12-05T08:04:52.893Z",
           "directStoreUrl": true
         },
         {
@@ -36,7 +36,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/1044985/memoria-ram-para-notebook-kingston-ddr5-16gb-5600mhz-kvr56s46bs8-16",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:12.908Z",
+          "checkedAt": "2026-12-05T08:04:52.896Z",
           "directStoreUrl": true
         },
         {
@@ -45,7 +45,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/1044986/memoria-ram-para-notebook-kingston-fury-impact-ddr5-16gb-5600mhz-preto-kf556s40ib-16-",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:12.908Z",
+          "checkedAt": "2026-12-05T08:04:52.895Z",
           "directStoreUrl": true
         },
         {
@@ -54,7 +54,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/1044992/memoria-ram-para-notebook-kingston-ddr5-16gb-5600mhz-kcp556ss8-16",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:12.907Z",
+          "checkedAt": "2026-12-05T08:04:52.894Z",
           "directStoreUrl": true
         }
       ],
@@ -102,6 +102,10 @@
         {
           "at": "2026-12-04T21:00:12.996Z",
           "price": 4227.25
+        },
+        {
+          "at": "2026-12-05T08:04:52.928Z",
+          "price": 4227.25
         }
       ]
     },
@@ -112,7 +116,7 @@
       "target": null,
       "status": "ok",
       "checkedAt": "2026-12-04T07:19:50+00:00",
-      "lastSuccessAt": "2026-12-04T21:00:20.010Z",
+      "lastSuccessAt": "2026-12-05T08:04:56.849Z",
       "offers": [
         {
           "title": "SSD Kingston 1TB Nv3 M.2 Nvme PCie 4, Leitura 6000mb/s, Gravação 4000mb/s, Ultra Rápido - Snv3s/1000gR$750,00No PIX ou 10x de R$ 75,00",
@@ -120,7 +124,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/908346/ssd-kingston-1tb-nv3-m-2-nvme-pcie-4-leitura-6000mb-s-gravacao-4000mb-s-ultra-rapido-snv3s-1000g",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:19.853Z",
+          "checkedAt": "2026-12-05T08:04:56.841Z",
           "directStoreUrl": true
         },
         {
@@ -129,7 +133,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/1087967/ssd-winmemory-1tb-m-2-nvme-leitura-2460mb-s-e-gravacao-2150mb-s-swg001t-n14i",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:19.852Z",
+          "checkedAt": "2026-12-05T08:04:56.840Z",
           "directStoreUrl": true
         },
         {
@@ -138,7 +142,16 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/322994/ssd-wd-green-sn350-1tb-m-2-2280-nvme-3200mb-s-2-500mb-s-wds100t3g0c-00azl0",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:19.847Z",
+          "checkedAt": "2026-12-05T08:04:56.839Z",
+          "directStoreUrl": true
+        },
+        {
+          "title": "Avaliação 5.0 de 5.0SSD Nvme Wd Blue Sn570 1TB M.2 2280 PCie 3.0 3500mb/s | WDR$1.064,25No PIX ou 10x de R$ 118,25",
+          "price": 1064.25,
+          "shop": "KaBuM!",
+          "url": "https://www.kabum.com.br/produto/1020444/ssd-nvme-wd-blue-sn570-1tb-m-2-2280-pcie-3-0-3500mb-s-wd",
+          "source": "Página pública de busca KaBuM! (navegador)",
+          "checkedAt": "2026-12-05T08:04:56.839Z",
           "directStoreUrl": true
         },
         {
@@ -147,7 +160,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/633107/ssd-kingston-1tb-padrao-nv3-m-2-2280-nvme-4-0-gen-4x4-leitura-6000-e-gravacao-4000mbps-ultra-rapido-snv3s-1000g",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:19.847Z",
+          "checkedAt": "2026-12-05T08:04:56.839Z",
           "directStoreUrl": true
         },
         {
@@ -156,7 +169,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/1044334/ssd-1tb-m2-nvme-2280-prosetup-avanshare-pcie-gen-3-x4-leitura-1700mb-s-gravacao-1100mb-s",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:19.852Z",
+          "checkedAt": "2026-12-05T08:04:56.840Z",
           "directStoreUrl": true
         },
         {
@@ -165,7 +178,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/373624/ssd-adata-1tb-legend-710-m-2-2280-nvme-aleg-710-1tcs",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:19.853Z",
+          "checkedAt": "2026-12-05T08:04:56.840Z",
           "directStoreUrl": true
         },
         {
@@ -174,16 +187,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/882646/ssd-1tb-adata-legend-860-m-2-2280-nvme-pcie-gen4x4-sleg-860-1000gcs",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:19.853Z",
-          "directStoreUrl": true
-        },
-        {
-          "title": "Disco Sólido Interno SSD M.2 Nvme 1TB WestgatteR$1.190,00No PIX ou 10x de R$ 119,00",
-          "price": 1190.0,
-          "shop": "KaBuM!",
-          "url": "https://www.kabum.com.br/produto/941150/disco-solido-interno-m-2-nvme-1tb-westgatte",
-          "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:19.852Z",
+          "checkedAt": "2026-12-05T08:04:56.840Z",
           "directStoreUrl": true
         }
       ],
@@ -243,6 +247,10 @@
         {
           "at": "2026-12-04T21:00:20.010Z",
           "price": 750.0
+        },
+        {
+          "at": "2026-12-05T08:04:56.849Z",
+          "price": 750.0
         }
       ]
     },
@@ -253,7 +261,7 @@
       "target": null,
       "status": "ok",
       "checkedAt": "2026-12-04T07:19:51+00:00",
-      "lastSuccessAt": "2026-12-04T21:00:26.918Z",
+      "lastSuccessAt": "2026-12-05T08:05:00.683Z",
       "offers": [
         {
           "title": "Avaliação 5.0 de 5.0SSD Sandisk Plus 2TB Nvme M.2 2280 Leitura 3200mb/s Gravação 3000mb/sR$1.899,00No PIX ou 10x de R$ 189,90",
@@ -261,7 +269,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/538425/ssd-m-2-sandisk-plus-2tb-3200mbs",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:26.732Z",
+          "checkedAt": "2026-12-05T08:05:00.668Z",
           "directStoreUrl": true
         },
         {
@@ -270,7 +278,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/1044335/ssd-2tb-m2-nvme-2280-prosetup-avanshare-pcie-gen-3-x4-leitura-1700mb-s-gravacao-1100mb-s",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:26.735Z",
+          "checkedAt": "2026-12-05T08:05:00.669Z",
           "directStoreUrl": true
         },
         {
@@ -279,7 +287,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/632569/ssd-2tb-kingston-m-2-nvme-pcie-4-leitura-6000mb-s-gravacao-5000mb-s-nv3-snv3s-2000g",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:26.732Z",
+          "checkedAt": "2026-12-05T08:05:00.668Z",
           "directStoreUrl": true
         },
         {
@@ -288,7 +296,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/374650/ssd-2tb-wd-green-sn350-nvme-gen3-m-2-2280-leitura-grav-3200-3000mb-s-wds200t3g0c",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:26.735Z",
+          "checkedAt": "2026-12-05T08:05:00.668Z",
           "directStoreUrl": true
         },
         {
@@ -297,16 +305,16 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/275611/ssd-sandisk-sn350-2tb-m-2-2280-pcie-nvme-leitura-3200mb-s-gravacao-900mb-s-verde-wds200t3g0c",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:26.732Z",
+          "checkedAt": "2026-12-05T08:05:00.668Z",
           "directStoreUrl": true
         },
         {
-          "title": "SSD M.2 2TB Sandisk Extreme Nvme PCie Gen4.0 Sdssdx3n-2t00-g26 5150/4850mb/sR$2.308,89No PIX ou 10x de R$ 230,88",
-          "price": 2308.89,
+          "title": "SSD M.2 2TB Sandisk Extreme Nvme PCie Gen4.0 Sdssdx3n-2t00-g26 5150/4850mb/sR$2.273,00No PIX ou 10x de R$ 227,30",
+          "price": 2273.0,
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/873463/ssd-m-2-2tb-sandisk-extreme-nvme-pcie-gen4-0-sdssdx3n-2t00-g26-5150-4850mb-s",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:26.735Z",
+          "checkedAt": "2026-12-05T08:05:00.669Z",
           "directStoreUrl": true
         },
         {
@@ -315,7 +323,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/1021923/kingston-nv3-2tb-m-2-2280-nvme-ssd-pcie-4-0-gen-4x4-ate-6000-mb-s-snv3s-2000g",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:26.732Z",
+          "checkedAt": "2026-12-05T08:05:00.668Z",
           "directStoreUrl": true
         },
         {
@@ -324,7 +332,7 @@
           "shop": "KaBuM!",
           "url": "https://www.kabum.com.br/produto/1094366/ssd-m-2-nvme-2280-pcie-2tb-kingston-snv3s-6000-5000-mb-s",
           "source": "Página pública de busca KaBuM! (navegador)",
-          "checkedAt": "2026-12-04T21:00:26.736Z",
+          "checkedAt": "2026-12-05T08:05:00.669Z",
           "directStoreUrl": true
         }
       ],
@@ -379,6 +387,10 @@
         },
         {
           "at": "2026-12-04T21:00:26.918Z",
+          "price": 1899.0
+        },
+        {
+          "at": "2026-12-05T08:05:00.683Z",
           "price": 1899.0
         }
       ]
