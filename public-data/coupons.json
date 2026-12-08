@@ -1,51 +1,142 @@
 {
-  "lastRun": "2026-12-07T12:04:03+00:00",
-  "coupons": [],
+  "lastRun": "2026-12-08T01:54:28+00:00",
+  "coupons": [
+    {
+      "store": "Sephora",
+      "code": "APPSEPHORA10",
+      "sourceUrl": "https://www.sephora.com.br/cupom-de-desconto.html",
+      "productUrl": "",
+      "discount": {
+        "kind": "percent",
+        "value": 10.0
+      },
+      "rules": [
+        "primeira compra"
+      ],
+      "availability": "publicado_na_fonte_oficial",
+      "checkoutValidated": false,
+      "lastSeen": "2026-12-08T01:54:28+00:00",
+      "firstSeen": "2026-12-08T01:54:28+00:00",
+      "expiresAt": null,
+      "matches": [
+        {
+          "productId": "explorer",
+          "product": "Montblanc Explorer",
+          "status": "pode_ser_compativel_com_restricoes"
+        },
+        {
+          "productId": "eros",
+          "product": "Versace Eros",
+          "status": "pode_ser_compativel_com_restricoes"
+        },
+        {
+          "productId": "asad",
+          "product": "Lattafa Asad",
+          "status": "pode_ser_compativel_com_restricoes"
+        },
+        {
+          "productId": "armaf",
+          "product": "Armaf Club de Nuit Intense Man",
+          "status": "pode_ser_compativel_com_restricoes"
+        },
+        {
+          "productId": "legend",
+          "product": "Montblanc Legend Spirit",
+          "status": "pode_ser_compativel_com_restricoes"
+        }
+      ]
+    },
+    {
+      "store": "Sephora",
+      "code": "SEPHORA10",
+      "sourceUrl": "https://www.sephora.com.br/cupom-de-desconto.html",
+      "productUrl": "",
+      "discount": {
+        "kind": "percent",
+        "value": 10.0
+      },
+      "rules": [
+        "primeira compra"
+      ],
+      "availability": "publicado_na_fonte_oficial",
+      "checkoutValidated": false,
+      "lastSeen": "2026-12-08T01:54:28+00:00",
+      "firstSeen": "2026-12-08T01:54:28+00:00",
+      "expiresAt": null,
+      "matches": [
+        {
+          "productId": "explorer",
+          "product": "Montblanc Explorer",
+          "status": "pode_ser_compativel_com_restricoes"
+        },
+        {
+          "productId": "eros",
+          "product": "Versace Eros",
+          "status": "pode_ser_compativel_com_restricoes"
+        },
+        {
+          "productId": "asad",
+          "product": "Lattafa Asad",
+          "status": "pode_ser_compativel_com_restricoes"
+        },
+        {
+          "productId": "armaf",
+          "product": "Armaf Club de Nuit Intense Man",
+          "status": "pode_ser_compativel_com_restricoes"
+        },
+        {
+          "productId": "legend",
+          "product": "Montblanc Legend Spirit",
+          "status": "pode_ser_compativel_com_restricoes"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "store": "KaBuM!",
       "status": "ok",
-      "checkedAt": "2026-12-07T12:03:55+00:00"
+      "checkedAt": "2026-12-08T01:54:20+00:00"
     },
     {
       "store": "Netshoes",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-07T12:03:56+00:00"
+      "checkedAt": "2026-12-08T01:54:21+00:00"
     },
     {
       "store": "Nike",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-07T12:03:57+00:00"
+      "checkedAt": "2026-12-08T01:54:22+00:00"
     },
     {
       "store": "Nike",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-07T12:03:58+00:00"
+      "checkedAt": "2026-12-08T01:54:23+00:00"
     },
     {
       "store": "Pichau",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-07T12:03:59+00:00"
+      "checkedAt": "2026-12-08T01:54:24+00:00"
     },
     {
       "store": "Pichau",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-07T12:04:00+00:00"
+      "checkedAt": "2026-12-08T01:54:25+00:00"
     },
     {
       "store": "Mercado Livre",
       "status": "ok",
-      "checkedAt": "2026-12-07T12:04:00+00:00"
+      "checkedAt": "2026-12-08T01:54:25+00:00"
     },
     {
       "store": "Netshoes",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-07T12:04:01+00:00"
+      "checkedAt": "2026-12-08T01:54:26+00:00"
     },
     {
       "store": "Sephora",
-      "status": "erro_de_consulta",
-      "checkedAt": "2026-12-07T12:04:02+00:00"
+      "status": "ok",
+      "checkedAt": "2026-12-08T01:54:27+00:00"
     }
   ]
 }
