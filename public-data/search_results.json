@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-08T13:07:32+00:00",
-  "freeLastRun": "2026-12-08T18:50:05.192Z",
-  "freeAccepted": 21,
+  "lastRun": "2026-12-09T00:18:34+00:00",
+  "freeLastRun": null,
+  "freeAccepted": 0,
   "items": [
     {
       "id": "ram-16",
@@ -617,7 +617,7 @@
       "category": "Moda",
       "target": null,
       "status": "error",
-      "checkedAt": "2026-12-06T20:55:25+00:00",
+      "checkedAt": "2026-12-09T00:18:32+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
@@ -628,7 +628,7 @@
       "category": "Moda",
       "target": null,
       "status": "error",
-      "checkedAt": "2026-12-06T20:55:26+00:00",
+      "checkedAt": "2026-12-09T00:18:33+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
@@ -639,7 +639,7 @@
       "category": "Moda",
       "target": null,
       "status": "error",
-      "checkedAt": "2026-12-06T20:55:27+00:00",
+      "checkedAt": "2026-12-09T00:18:34+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
