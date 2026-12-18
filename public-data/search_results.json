@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-17T21:10:13+00:00",
-  "freeLastRun": "2026-12-17T22:16:55.960Z",
-  "freeAccepted": 16,
+  "lastRun": "2026-12-18T00:58:40+00:00",
+  "freeLastRun": null,
+  "freeAccepted": 0,
   "items": [
     {
       "id": "ram-16",
@@ -566,8 +566,8 @@
       "name": "Controle DualSense PS5",
       "category": "Games",
       "target": null,
-      "status": "no_results",
-      "checkedAt": "2026-12-16T22:45:46+00:00",
+      "status": "error",
+      "checkedAt": "2026-12-18T00:58:37+00:00",
       "lastSuccessAt": "2026-11-28T11:29:11.064Z",
       "offers": [
         {
@@ -664,7 +664,7 @@
       "category": "Perfumes",
       "target": 400.0,
       "status": "error",
-      "checkedAt": "2026-12-16T22:45:47+00:00",
+      "checkedAt": "2026-12-18T00:58:38+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
@@ -675,7 +675,7 @@
       "category": "Perfumes",
       "target": 400.0,
       "status": "error",
-      "checkedAt": "2026-12-16T22:45:48+00:00",
+      "checkedAt": "2026-12-18T00:58:39+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
