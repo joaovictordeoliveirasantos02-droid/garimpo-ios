@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-19T07:47:33+00:00",
-  "freeLastRun": "2026-12-19T12:33:02.251Z",
-  "freeAccepted": 17,
+  "lastRun": "2026-12-19T14:03:36+00:00",
+  "freeLastRun": null,
+  "freeAccepted": 0,
   "items": [
     {
       "id": "ram-16",
@@ -785,7 +785,7 @@
       "category": "Moda",
       "target": null,
       "status": "error",
-      "checkedAt": "2026-12-18T13:19:55+00:00",
+      "checkedAt": "2026-12-19T14:03:33+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
@@ -796,7 +796,7 @@
       "category": "Moda",
       "target": null,
       "status": "error",
-      "checkedAt": "2026-12-18T13:20:13+00:00",
+      "checkedAt": "2026-12-19T14:03:34+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
@@ -806,8 +806,8 @@
       "name": "Tênis Puma tamanho 43",
       "category": "Moda",
       "target": null,
-      "status": "no_results",
-      "checkedAt": "2026-12-18T13:20:14+00:00",
+      "status": "error",
+      "checkedAt": "2026-12-19T14:03:35+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
