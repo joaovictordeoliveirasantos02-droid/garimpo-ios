@@ -1,15 +1,15 @@
 {
-  "lastRun": "2026-12-19T18:21:05+00:00",
-  "freeLastRun": "2026-12-19T21:30:24.542Z",
-  "freeAccepted": 17,
+  "lastRun": "2026-12-19T21:39:45+00:00",
+  "freeLastRun": null,
+  "freeAccepted": 0,
   "items": [
     {
       "id": "ram-16",
       "name": "RAM DDR5 16GB SO-DIMM 5600",
       "category": "Tecnologia",
       "target": null,
-      "status": "ok",
-      "checkedAt": "2026-12-18T22:25:02+00:00",
+      "status": "error",
+      "checkedAt": "2026-12-19T21:39:43+00:00",
       "lastSuccessAt": "2026-12-19T21:30:14.886Z",
       "offers": [
         {
@@ -154,8 +154,8 @@
       "name": "SSD NVMe 1TB",
       "category": "Tecnologia",
       "target": null,
-      "status": "ok",
-      "checkedAt": "2026-12-18T22:25:03+00:00",
+      "status": "error",
+      "checkedAt": "2026-12-19T21:39:43+00:00",
       "lastSuccessAt": "2026-12-19T21:30:19.219Z",
       "offers": [
         {
@@ -399,8 +399,8 @@
       "name": "SSD NVMe 2TB",
       "category": "Tecnologia",
       "target": null,
-      "status": "ok",
-      "checkedAt": "2026-12-18T22:25:04+00:00",
+      "status": "error",
+      "checkedAt": "2026-12-19T21:39:44+00:00",
       "lastSuccessAt": "2026-12-19T21:30:23.869Z",
       "offers": [
         {
