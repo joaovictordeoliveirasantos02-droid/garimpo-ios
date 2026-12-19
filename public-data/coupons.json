@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-19T14:03:43+00:00",
+  "lastRun": "2026-12-19T18:21:13+00:00",
   "coupons": [
     {
       "store": "Sephora",
@@ -13,7 +13,7 @@
       "rules": [
         "primeira compra"
       ],
-      "availability": "publicado_na_fonte_oficial",
+      "availability": "consulta_falhou",
       "checkoutValidated": false,
       "lastSeen": "2026-12-19T14:03:42+00:00",
       "firstSeen": "2026-12-08T01:54:28+00:00",
@@ -58,7 +58,7 @@
       "rules": [
         "primeira compra"
       ],
-      "availability": "publicado_na_fonte_oficial",
+      "availability": "consulta_falhou",
       "checkoutValidated": false,
       "lastSeen": "2026-12-19T14:03:42+00:00",
       "firstSeen": "2026-12-08T01:54:28+00:00",
@@ -96,47 +96,47 @@
     {
       "store": "KaBuM!",
       "status": "ok",
-      "checkedAt": "2026-12-19T14:03:36+00:00"
+      "checkedAt": "2026-12-19T18:21:05+00:00"
     },
     {
       "store": "Netshoes",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-19T14:03:36+00:00"
+      "checkedAt": "2026-12-19T18:21:06+00:00"
     },
     {
       "store": "Nike",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-19T14:03:37+00:00"
+      "checkedAt": "2026-12-19T18:21:07+00:00"
     },
     {
       "store": "Nike",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-19T14:03:38+00:00"
+      "checkedAt": "2026-12-19T18:21:08+00:00"
     },
     {
       "store": "Pichau",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-19T14:03:39+00:00"
+      "checkedAt": "2026-12-19T18:21:09+00:00"
     },
     {
       "store": "Pichau",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-19T14:03:40+00:00"
+      "checkedAt": "2026-12-19T18:21:10+00:00"
     },
     {
       "store": "Mercado Livre",
       "status": "ok",
-      "checkedAt": "2026-12-19T14:03:40+00:00"
+      "checkedAt": "2026-12-19T18:21:10+00:00"
     },
     {
       "store": "Netshoes",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-19T14:03:41+00:00"
+      "checkedAt": "2026-12-19T18:21:12+00:00"
     },
     {
       "store": "Sephora",
-      "status": "ok",
-      "checkedAt": "2026-12-19T14:03:42+00:00"
+      "status": "erro_de_consulta",
+      "checkedAt": "2026-12-19T18:21:12+00:00"
     }
   ]
 }
