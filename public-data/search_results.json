@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-21T17:11:38+00:00",
+  "lastRun": "2026-12-21T23:48:19+00:00",
   "freeLastRun": null,
   "freeAccepted": 0,
   "items": [
@@ -886,7 +886,7 @@
       "category": "Moda",
       "target": 180.0,
       "status": "error",
-      "checkedAt": "2026-12-20T17:42:28+00:00",
+      "checkedAt": "2026-12-21T23:48:16+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
@@ -897,7 +897,7 @@
       "category": "Moda",
       "target": 180.0,
       "status": "error",
-      "checkedAt": "2026-12-20T17:42:28+00:00",
+      "checkedAt": "2026-12-21T23:48:17+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
@@ -908,7 +908,7 @@
       "category": "Moda",
       "target": 60.0,
       "status": "error",
-      "checkedAt": "2026-12-20T17:42:29+00:00",
+      "checkedAt": "2026-12-21T23:48:18+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
