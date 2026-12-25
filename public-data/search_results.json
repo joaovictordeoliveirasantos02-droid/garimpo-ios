@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-24T21:29:19+00:00",
+  "lastRun": "2026-12-25T01:45:40+00:00",
   "freeLastRun": null,
   "freeAccepted": 0,
   "items": [
@@ -759,7 +759,7 @@
       "category": "Games",
       "target": null,
       "status": "error",
-      "checkedAt": "2026-12-23T21:17:17+00:00",
+      "checkedAt": "2026-12-25T01:45:37+00:00",
       "lastSuccessAt": "2026-11-28T11:29:11.064Z",
       "offers": [
         {
@@ -856,7 +856,7 @@
       "category": "Perfumes",
       "target": 400.0,
       "status": "error",
-      "checkedAt": "2026-12-23T21:17:18+00:00",
+      "checkedAt": "2026-12-25T01:45:38+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
@@ -867,7 +867,7 @@
       "category": "Perfumes",
       "target": 400.0,
       "status": "error",
-      "checkedAt": "2026-12-23T21:17:19+00:00",
+      "checkedAt": "2026-12-25T01:45:39+00:00",
       "lastSuccessAt": null,
       "offers": [],
       "history": []
