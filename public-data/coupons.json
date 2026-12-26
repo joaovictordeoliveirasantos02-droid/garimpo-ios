@@ -1,5 +1,5 @@
 {
-  "lastRun": "2026-12-26T15:16:08+00:00",
+  "lastRun": "2026-12-26T19:41:10+00:00",
   "coupons": [
     {
       "store": "Sephora",
@@ -96,47 +96,47 @@
     {
       "store": "KaBuM!",
       "status": "ok",
-      "checkedAt": "2026-12-26T15:16:00+00:00"
+      "checkedAt": "2026-12-26T19:41:02+00:00"
     },
     {
       "store": "Netshoes",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-26T15:16:01+00:00"
+      "checkedAt": "2026-12-26T19:41:03+00:00"
     },
     {
       "store": "Nike",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-26T15:16:02+00:00"
+      "checkedAt": "2026-12-26T19:41:04+00:00"
     },
     {
       "store": "Nike",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-26T15:16:03+00:00"
+      "checkedAt": "2026-12-26T19:41:05+00:00"
     },
     {
       "store": "Pichau",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-26T15:16:03+00:00"
+      "checkedAt": "2026-12-26T19:41:06+00:00"
     },
     {
       "store": "Pichau",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-26T15:16:04+00:00"
+      "checkedAt": "2026-12-26T19:41:07+00:00"
     },
     {
       "store": "Mercado Livre",
       "status": "ok",
-      "checkedAt": "2026-12-26T15:16:05+00:00"
+      "checkedAt": "2026-12-26T19:41:07+00:00"
     },
     {
       "store": "Netshoes",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-26T15:16:06+00:00"
+      "checkedAt": "2026-12-26T19:41:09+00:00"
     },
     {
       "store": "Sephora",
       "status": "erro_de_consulta",
-      "checkedAt": "2026-12-26T15:16:07+00:00"
+      "checkedAt": "2026-12-26T19:41:09+00:00"
     }
   ]
 }
